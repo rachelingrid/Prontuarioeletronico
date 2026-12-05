@@ -1,0 +1,58 @@
+LICENÇA DE USO — PRONTUÁRIO ELETRÔNICO PESSOAL (TrackingHealth)
+
+Copyright (c) 2026 Rachel Ingrid Pereira da Rocha Jannuzzi — TrackingHealth.
+Todos os direitos reservados.
+
+1. TITULARIDADE
+O código-fonte, a interface, a organização, os dicionários de termos e exames,
+as regras de extração e a documentação deste software ("Software") são de
+titularidade exclusiva da autora, protegidos pela Lei nº 9.609/1998 (Lei do
+Software) e pela Lei nº 9.610/1998 (Lei de Direitos Autorais).
+
+2. USO PERMITIDO
+É concedida a qualquer pessoa física, gratuitamente, permissão para ACESSAR e
+UTILIZAR o Software, pelo endereço oficial de publicação, exclusivamente para
+organizar seus próprios documentos de saúde ou os de pessoa sob seus cuidados.
+
+3. USOS PROIBIDOS SEM AUTORIZAÇÃO PRÉVIA E POR ESCRITO DA AUTORA
+a) copiar, reproduzir ou redistribuir o Software, no todo ou em parte;
+b) modificar, adaptar, traduzir ou criar obras derivadas;
+c) hospedar, espelhar ou publicar o Software em outro endereço;
+d) uso comercial de qualquer natureza, inclusive por clínicas, hospitais,
+   operadoras de planos de saúde, laboratórios ou empresas;
+e) sublicenciar, vender, alugar ou incorporar o Software a outro produto;
+f) remover ou alterar avisos de autoria e desta licença.
+
+O fato de o código estar visível em repositório público NÃO concede nenhuma
+licença além das previstas no item 2.
+
+4. COMPONENTES DE TERCEIROS
+As bibliotecas contidas na pasta "lib/" (PDF.js, pdf-lib, Tesseract.js e
+dados de idioma) pertencem a seus respectivos autores e são regidas por suas
+próprias licenças (Apache 2.0 e MIT), que prevalecem sobre esta quanto a esses
+componentes.
+
+5. DADOS DO USUÁRIO
+O Software processa os documentos exclusivamente no aparelho do usuário. A
+autora não coleta, recebe, armazena nem tem acesso a quaisquer dados inseridos.
+O usuário é o único responsável pela guarda, backup e compartilhamento de seus
+dados.
+
+6. NATUREZA DA FERRAMENTA E ISENÇÃO DE RESPONSABILIDADE
+O Software é uma ferramenta de organização de documentos. NÃO é dispositivo
+médico, NÃO realiza diagnóstico e NÃO substitui avaliação de profissional de
+saúde. Datas, valores, resumos e classificações são gerados automaticamente e
+podem conter erros; cabe ao usuário conferi-los com os documentos originais.
+
+O SOFTWARE É FORNECIDO "NO ESTADO EM QUE SE ENCONTRA", SEM GARANTIAS DE
+QUALQUER TIPO. NA MÁXIMA EXTENSÃO PERMITIDA PELA LEI, A AUTORA NÃO SE
+RESPONSABILIZA POR DANOS DECORRENTES DO USO OU DA IMPOSSIBILIDADE DE USO DO
+SOFTWARE, INCLUSIVE PERDA DE DADOS OU DECISÕES TOMADAS COM BASE NELE.
+
+7. LICENCIAMENTO COMERCIAL
+Interessados em uso comercial, institucional ou em parcerias devem contatar a
+autora para licença específica.
+
+8. FORO
+Fica eleito o foro da Comarca do Rio de Janeiro/RJ, com aplicação da
+legislação brasileira.
