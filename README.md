@@ -19,6 +19,8 @@ Aplicativo web para organizar o histórico de saúde de uma pessoa a partir dos 
 | **Evolutivo** | Todos os exames de sangue em **tabela** (exames nas linhas, datas nas colunas, referência no fim) ou em **gráficos**. **Busca direta de exames** com último valor. Valores podem ser conferidos, apagados ou incluídos manualmente. |
 | **Alertas** | Monitoramento recente: exames alterados (piorando, melhorando, estável), exames alterados sem repetição, achados recentes, registros sem desfecho e prescrições a revisar. Gera **PDF para a próxima consulta**. |
 | **Procedimentos** | Registro de consultas e procedimentos com data, hora, local, evento, descrição, prescrições, desfecho e **anexos** (que entram na linha do tempo). Botão **Abrir novo** preenche data e hora atuais; **Ajuste de eventos** permite registrar com data e hora manual. |
+| **Relatórios** | PDF de **laudos** em ordem cronológica; PDF de **exames laboratoriais** em ordem cronológica com **tabela evolutiva ao final**, juntando vários laboratórios num só documento; PDF completo. |
+| **Comparação** | Compara os documentos e aponta **dados repetidos**: laudos com texto semelhante e o mesmo exame na mesma data em documentos diferentes, avisando quando os valores não batem. |
 | **Busca** | Pesquisa em todo o texto dos documentos e eventos, incluindo o nome dos exames. |
 | **Backup** | Exporta tudo (inclusive os PDFs) em `.json` e os exames em `.csv`. Permite restaurar em outro aparelho. |
 

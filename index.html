@@ -66,6 +66,7 @@ pre{white-space:pre-wrap;font-size:12px;background:#f7f9fa;padding:8px;border-ra
  <button data-s="evol">Evolutivo</button>
  <button data-s="alertas">Alertas<span id="nAl"></span></button>
  <button data-s="proc">Procedimentos</button>
+ <button data-s="rel">Relatórios</button>
  <button data-s="busca">Busca</button>
  <button data-s="backup">Backup</button>
 </nav>
@@ -166,6 +167,23 @@ pre{white-space:pre-wrap;font-size:12px;background:#f7f9fa;padding:8px;border-ra
   </div>
  </div>
  <div class="card"><h2>Registros</h2><div id="pList"></div></div>
+</section>
+
+<!-- RELATÓRIOS -->
+<section id="rel" class="sec">
+ <div class="card">
+  <h2>Gerar relatórios em PDF</h2>
+  <p class="mut">Só entram documentos marcados como "Incluir". Datas e nomes vêm do que foi conferido na aba Documentos.</p>
+  <button class="btn" id="bPdfLaudos">PDF de laudos (ordem cronológica)</button>
+  <p class="mut">Laudos de imagem, relatórios, sumários, receitas e demais documentos, sem os exames laboratoriais.</p>
+  <button class="btn" id="bPdfExames">PDF de exames laboratoriais + tabela evolutiva</button>
+  <p class="mut">Junta os exames de todos os laboratórios em ordem cronológica e acrescenta no final a tabela evolutiva (exames × datas, com referência).</p>
+  <button class="btn s" id="bMerge2">PDF completo (tudo)</button>
+ </div>
+ <div class="card">
+  <h2>Comparação de documentos: dados repetidos</h2>
+  <div id="repBox"></div>
+ </div>
 </section>
 
 <!-- BUSCA -->
@@ -381,7 +399,27 @@ async function load(){S.docs=await DB.all('docs');S.events=await DB.all('events'
 const docsInc=()=>S.docs.filter(d=>d.incluir!==false);
 const docById=id=>S.docs.find(d=>d.id===id);
 function labData(l){if(l.data)return l.data;const d=docById(l.doc);return d?d.data:'';}
-function labsInc(){return S.labs.filter(l=>!l.doc||(docById(l.doc)&&docById(l.doc).incluir!==false)).map(l=>({...l,d:labData(l)})).filter(l=>l.d);}
+function labsBrutos(){return S.labs.filter(l=>!l.doc||(docById(l.doc)&&docById(l.doc).incluir!==false)).map(l=>({...l,d:labData(l)})).filter(l=>l.d);}
+// um valor por exame e data; repetições ficam registradas em S.repLab
+function labsInc(){const g={};labsBrutos().forEach(l=>{(g[l.an+'|'+l.d]=g[l.an+'|'+l.d]||[]).push(l);});
+ S.repLab=Object.values(g).filter(v=>v.length>1);return Object.values(g).map(v=>v[0]);}
+/* ===== COMPARAÇÃO DE DOCUMENTOS ===== */
+function shingles(t){const w=norm(t).replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(x=>x.length>1);const s=new Set();for(let i=0;i+2<w.length;i++)s.add(w[i]+' '+w[i+1]+' '+w[i+2]);return s;}
+function jac(a,b){if(!a.size||!b.size)return 0;let c=0;for(const x of a)if(b.has(x))c++;return c/(a.size+b.size-c);}
+function repetidos(){const D=docsInc();const sh=D.map(d=>shingles(d.txt));const pares=[];
+ for(let i=0;i<D.length;i++)for(let j=i+1;j<D.length;j++){const sim=jac(sh[i],sh[j]);
+  const mesmo=D[i].data&&D[i].data===D[j].data&&D[i].titulo===D[j].titulo;
+  if(sim>=0.5||mesmo)pares.push({a:D[i],b:D[j],sim,mesmo});}
+ labsInc();const labs=(S.repLab||[]).map(v=>({an:v[0].an,d:v[0].d,vals:v.map(l=>({v:l.v,doc:l.doc?(docById(l.doc)||{}).titulo:'manual'})),conflito:new Set(v.map(l=>l.v)).size>1}));
+ return {pares:pares.sort((x,y)=>y.sim-x.sim),labs};}
+function rRep(){const {pares,labs}=repetidos();let h='';
+ h+=`<h3>Documentos semelhantes (${pares.length})</h3>`+(pares.length?pares.map(p=>`<div class="al ${p.sim>=0.85?'':'w'}"><b>${Math.round(p.sim*100)}% de texto em comum${p.mesmo?' · mesmo nome e data':''}</b>
+  <div>1) ${fmtD(p.a.data)} — ${esc(p.a.titulo)} <button class="btn s sm" onclick="abrir('${p.a.id}')">Abrir</button></div>
+  <div>2) ${fmtD(p.b.data)} — ${esc(p.b.titulo)} <button class="btn s sm" onclick="abrir('${p.b.id}')">Abrir</button>
+  <button class="btn del sm" onclick="upDoc('${p.b.id}','incluir',false)">Tirar o 2 do relatório</button></div></div>`).join(''):'<p class="mut">Nenhum.</p>');
+ h+=`<h3>Resultados de exame repetidos (mesmo exame e data) (${labs.length})</h3>`+(labs.length?`<div class="tw"><table><tr><th>Exame</th><th>Data</th><th>Valores encontrados</th><th>Situação</th></tr>${labs.map(r=>`<tr><td>${esc(r.an)}</td><td>${fmtD(r.d)}</td><td>${r.vals.map(x=>fmtV(x.v)+' <span class="mut">('+esc(x.doc)+')</span>').join('<br>')}</td><td class="${r.conflito?'H':''}">${r.conflito?'⚠️ valores diferentes — conferir':'repetido (contado 1 vez)'}</td></tr>`).join('')}</table></div>`:'<p class="mut">Nenhum.</p>');
+ h+='<p class="mut">No evolutivo e nos alertas, cada exame conta uma vez por data (vale o primeiro valor). Corrija conflitos em Evolutivo → Conferir valores.</p>';
+ $('repBox').innerHTML=h;}
 const anOf=n=>AN.find(a=>a.n===n);
 const fmtV=v=>Number(v).toLocaleString('pt-BR',{maximumFractionDigits:2});
 function flag(l){const a=anOf(l.an);if(!a)return '';return l.v>a.r[1]?'H':l.v<a.r[0]?'L':'';}
@@ -390,7 +428,7 @@ const refTxt=a=>`${fmtV(a.r[0])}–${fmtV(a.r[1])} ${a.u}`;
 async function render(){await load();
  $('pacNome').value=S.cfg.nome||'';$('pacNasc').value=S.cfg.nasc||'';
  $('hdrPac').textContent=S.cfg.nome?`Paciente: ${S.cfg.nome}`:'TrackingHealth · seus dados ficam só neste aparelho';
- rDocs();rTL();rRes();rEvol();rAl();rProc();}
+ rDocs();rTL();rRes();rEvol();rAl();rProc();rRep();}
 
 /* ================= PACIENTE ================= */
 $('bPac').onclick=async()=>{const nome=$('pacNome').value.trim();await DB.put('cfg',{id:'pac',nome,nasc:$('pacNasc').value});
@@ -494,6 +532,8 @@ function calcAlertas(){const jan=+$('alJan').value;const lim=diasAtras(jan);cons
  // documentos pendentes de conferência
  const pend=S.docs.filter(d=>d.outra||d.naoSaude||(!d.data&&d.incluir!==false));
  pend.forEach(d=>A.push({g:'Documentos para conferir',n:'w',t:`${d.titulo} (${d.arq})`,m:d.outra?`Pode ser de outra pessoa: ${d.pac}`:d.naoSaude?'Não parece documento de saúde':'Sem data'}));
+ const R=repetidos();R.labs.filter(r=>r.conflito).forEach(r=>A.push({g:'Dados repetidos com valores diferentes',n:'w',t:`${r.an} em ${fmtD(r.d)}: ${r.vals.map(x=>fmtV(x.v)).join(' x ')}`,m:'Conferir qual valor é o correto (aba Relatórios)'}));
+ R.pares.filter(p=>p.sim>=0.85).forEach(p=>A.push({g:'Documentos possivelmente repetidos',n:'w',t:`${p.a.titulo} x ${p.b.titulo}`,m:`${Math.round(p.sim*100)}% de texto igual · ${fmtD(p.a.data)} / ${fmtD(p.b.data)}`}));
  // exames alterados
  Object.values(last).forEach(l=>{const a=anOf(l.an);const p=prev[l.an];
   if(isAlt(l)){let tend='';if(p){const meio=(a.r[0]+a.r[1])/2;const dAgora=Math.abs(l.v-meio),dAntes=Math.abs(p.v-meio);tend=dAgora>dAntes*1.05?' · piorando':dAgora<dAntes*0.95?' · melhorando':' · estável';}
@@ -562,6 +602,38 @@ async function novoPDF(){const {PDFDocument,StandardFonts,rgb}=PDFLib;const out=
   for(const w of words){if(f.widthOfTextAtSize(cur+' '+w,sz)>515&&cur)flush();cur=cur?cur+' '+w:w;}flush();};
  return {out,line,gap:n=>{y-=n},fb};}
 const baixar=(bytes,nome)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));a.download=nome;a.click();};
+async function anexarDocs(out,ds,line){const {PDFDocument}=PDFLib;
+ for(const d of ds){const f=await DB.get('files',d.id);try{
+  if((f.mime||'').startsWith('image')){const img=await out.embedJpg(f.buf);const k=Math.min(555/img.width,802/img.height);const p=out.addPage([595,842]);
+   p.drawImage(img,{x:(595-img.width*k)/2,y:(842-img.height*k)/2,width:img.width*k,height:img.height*k});}
+  else{const src=await PDFDocument.load(f.buf,{ignoreEncryption:true});(await out.copyPages(src,src.getPageIndices())).forEach(p=>out.addPage(p));}
+ }catch(e){line('Nao foi possivel anexar: '+d.titulo);}}}
+const cron=ds=>ds.sort((a,b)=>(a.data||'9')<(b.data||'9')?-1:1);
+const isLab=d=>d.tipo==='Exame laboratorial';
+function cab(line,fb,gap,tit){line(tit,fb,15);if(S.cfg.nome)line('Paciente: '+S.cfg.nome+(S.cfg.nasc?' - nasc. '+fmtD(S.cfg.nasc):''));line('Gerado em '+new Date().toLocaleString('pt-BR'));gap(10);}
+async function tabelaEvolutiva(out){const {StandardFonts,rgb}=PDFLib;const font=await out.embedFont(StandardFonts.Helvetica),fb=await out.embedFont(StandardFonts.HelveticaBold);
+ const L=labsInc();const ans=[...new Set(L.map(l=>l.an))].sort((a,b)=>ORD[a]-ORD[b]);const dts=[...new Set(L.map(l=>l.d))].sort();if(!ans.length)return;
+ const W=842,H=595,M=30,c0=120,cR=115,cw=62,per=Math.max(1,Math.floor((W-2*M-c0-cR)/cw)),rh=16;
+ for(let k=0;k<dts.length;k+=per){const cols=dts.slice(k,k+per);let pg=null,y=0;
+  const header=()=>{pg=out.addPage([W,H]);y=H-M;pg.drawText(clean('Tabela evolutiva de exames laboratoriais'+(dts.length>per?` (datas ${k+1}-${k+cols.length} de ${dts.length})`:'')),{x:M,y,size:13,font:fb});y-=22;
+   let x=M;const cell=(t,w,f=fb,col=rgb(.1,.15,.2))=>{pg.drawText(clean(t),{x:x+3,y,size:8.5,font:f,color:col});x+=w;};
+   pg.drawRectangle({x:M,y:y-4,width:c0+cols.length*cw+cR,height:rh,color:rgb(.92,.95,.96)});
+   cell('Exame',c0);cols.forEach(d=>cell(fmtD(d),cw));cell('Referencia',cR);y-=rh;};
+  header();
+  ans.forEach((a,i)=>{if(y<M+rh)header();let x=M;const A=anOf(a);
+   if(i%2)pg.drawRectangle({x:M,y:y-4,width:c0+cols.length*cw+cR,height:rh,color:rgb(.975,.98,.985)});
+   pg.drawText(clean(a),{x:x+3,y,size:8.5,font:fb});x+=c0;
+   cols.forEach(d=>{const l=L.find(z=>z.an===a&&z.d===d);if(l){const f=flag(l);pg.drawText(clean(fmtV(l.v)+(f==='H'?' (A)':f==='L'?' (B)':'')),{x:x+3,y,size:8.5,font:f?fb:font,color:f==='H'?rgb(.75,.22,.17):f==='L'?rgb(.18,.42,.87):rgb(.1,.15,.2)});}else pg.drawText('-',{x:x+3,y,size:8.5,font,color:rgb(.6,.6,.6)});x+=cw;});
+   pg.drawText(clean(refTxt(A)),{x:x+3,y,size:8,font,color:rgb(.4,.46,.49)});y-=rh;});
+  pg.drawText(clean('(A) acima e (B) abaixo da referencia geral de adultos. Gerado automaticamente; conferir com os laudos originais.'),{x:M,y:M-12,size:7.5,font,color:rgb(.4,.46,.49)});}}
+$('bPdfLaudos').onclick=async()=>{const ds=cron(docsInc().filter(d=>!isLab(d)));if(!ds.length)return alert('Nenhum laudo incluído.');
+ const {out,line,gap,fb}=await novoPDF();cab(line,fb,gap,'Laudos em ordem cronologica');line('Indice',fb,12);ds.forEach((d,i)=>line(`${i+1}. ${fmtD(d.data)} - ${d.titulo}`));
+ await anexarDocs(out,ds,line);baixar(await out.save(),'laudos_cronologico_'+hoje()+'.pdf');};
+$('bPdfExames').onclick=async()=>{const ds=cron(docsInc().filter(isLab));if(!ds.length&&!labsInc().length)return alert('Nenhum exame laboratorial incluído.');
+ const {out,line,gap,fb}=await novoPDF();cab(line,fb,gap,'Exames laboratoriais em ordem cronologica');line('Indice',fb,12);ds.forEach((d,i)=>line(`${i+1}. ${fmtD(d.data)} - ${d.titulo}`));
+ gap(6);line(`Ultima secao: tabela evolutiva com ${new Set(labsInc().map(l=>l.an)).size} exames em ${new Set(labsInc().map(l=>l.d)).size} datas.`);
+ await anexarDocs(out,ds,line);await tabelaEvolutiva(out);baixar(await out.save(),'exames_cronologico_'+hoje()+'.pdf');};
+$('bMerge2').onclick=()=>$('bMerge').click();
 $('bMerge').onclick=async()=>{const ds=docsInc().sort((a,b)=>(a.data||'9')<(b.data||'9')?-1:1);if(!ds.length)return alert('Nenhum documento incluído.');
  const {out,line,gap,fb}=await novoPDF();const {PDFDocument}=PDFLib;
  line('Prontuario Eletronico Pessoal - Historico cronologico',fb,15);if(S.cfg.nome)line('Paciente: '+S.cfg.nome+(S.cfg.nasc?' - nasc. '+fmtD(S.cfg.nasc):''));line('Gerado em '+new Date().toLocaleString('pt-BR'));gap(10);
