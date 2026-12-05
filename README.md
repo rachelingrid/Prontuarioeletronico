@@ -12,22 +12,23 @@ Aplicativo web para organizar o histórico de saúde de uma pessoa a partir dos 
 
 | Módulo | O que faz |
 |---|---|
-| **Documentos** | Upload de vários PDFs de uma vez. O texto é lido automaticamente, inclusive de laudos escaneados (OCR em português). Data e tipo são detectados e podem ser corrigidos. |
+| **Documentos** | Upload de PDFs e **fotos de laudos** (câmera ou galeria). Texto lido automaticamente, inclusive de documentos escaneados (OCR em português). Data, tipo e nome do documento são detectados e podem ser corrigidos. **Alertas** de documento de outra pessoa, que não é de saúde ou duplicado. Cada documento pode ser **excluído do relatório** sem ser apagado. |
 | **PDF único** | Junta todos os documentos em ordem cronológica num só PDF, com capa, índice e eventos registrados. |
 | **Linha do tempo** | Laudos e eventos organizados por ano, com exames alterados em destaque. |
 | **Resumo** | Período coberto, documentos por tipo, condições e achados citados (primeira e última menção), CIDs, exames alterados no último resultado e últimos acontecimentos. |
-| **Exames** | Evolutivo de cerca de 38 exames laboratoriais com gráfico, faixa de referência e variação entre resultados. Valores podem ser conferidos, apagados ou incluídos manualmente. |
+| **Evolutivo** | Todos os exames de sangue em **tabela** (exames nas linhas, datas nas colunas, referência no fim) ou em **gráficos**. **Busca direta de exames** com último valor. Valores podem ser conferidos, apagados ou incluídos manualmente. |
+| **Alertas** | Monitoramento recente: exames alterados (piorando, melhorando, estável), exames alterados sem repetição, achados recentes, registros sem desfecho e prescrições a revisar. Gera **PDF para a próxima consulta**. |
+| **Procedimentos** | Registro de consultas e procedimentos com data, hora, local, evento, descrição, prescrições, desfecho e **anexos** (que entram na linha do tempo). Botão **Abrir novo** preenche data e hora atuais; **Ajuste de eventos** permite registrar com data e hora manual. |
 | **Busca** | Pesquisa em todo o texto dos documentos e eventos, incluindo o nome dos exames. |
-| **Eventos** | Registro manual com data, hora, tipo, título, descrição e desfecho. |
 | **Backup** | Exporta tudo (inclusive os PDFs) em `.json` e os exames em `.csv`. Permite restaurar em outro aparelho. |
 
 ## Como usar
 
 1. Abra o endereço acima no navegador.
-2. Na aba **Documentos**, toque em escolher arquivos e selecione os PDFs.
-3. Confira a data e o tipo de cada documento. Corrija o que for necessário.
-4. Navegue pelas abas **Linha do tempo**, **Resumo**, **Exames** e **Busca**.
-5. Registre eventos clínicos na aba **Eventos**.
+2. Na aba **Documentos**, informe o nome do paciente (usado para detectar documentos de outra pessoa).
+3. Envie PDFs ou fotos dos laudos. Confira data, tipo e nome de cada documento e desmarque **Incluir** nos que não forem pertinentes.
+4. Navegue pelas abas **Linha do tempo**, **Resumo**, **Evolutivo**, **Alertas** e **Busca**.
+5. Registre consultas e procedimentos na aba **Procedimentos**.
 6. Faça **backup** periodicamente.
 
 Para usar como aplicativo: no menu do navegador, escolha **"Adicionar à tela inicial"**. Após o primeiro acesso com internet, o app funciona sem conexão.

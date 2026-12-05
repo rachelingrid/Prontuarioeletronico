@@ -7,52 +7,66 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f4c5c">
 <style>
-:root{--pri:#0f4c5c;--pri2:#1f7a8c;--bg:#f4f7f8;--card:#fff;--txt:#1d2b30;--mut:#64767c;--alt:#c0392b;--ok:#2e8b57;--bd:#dfe6e8}
+:root{--pri:#0f4c5c;--pri2:#1f7a8c;--bg:#f4f7f8;--card:#fff;--txt:#1d2b30;--mut:#64767c;--alt:#c0392b;--ok:#2e8b57;--bd:#dfe6e8;--warn:#b7791f}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);font-size:15px}
 header{background:var(--pri);color:#fff;padding:14px 16px}
 header h1{margin:0;font-size:18px}header small{opacity:.8}
 nav{display:flex;overflow-x:auto;background:var(--pri2);position:sticky;top:0;z-index:5}
-nav button{flex:1 0 auto;background:none;border:0;color:#fff;padding:12px 14px;font-size:14px;opacity:.75;white-space:nowrap}
+nav button{flex:1 0 auto;background:none;border:0;color:#fff;padding:12px 13px;font-size:14px;opacity:.75;white-space:nowrap}
 nav button.on{opacity:1;border-bottom:3px solid #fff;font-weight:600}
-main{padding:14px;max-width:900px;margin:auto}
+nav .badge{background:#e74c3c;border-radius:9px;padding:0 6px;font-size:11px;margin-left:3px}
+main{padding:14px;max-width:1000px;margin:auto}
 .sec{display:none}.sec.on{display:block}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
-h2{font-size:17px;margin:4px 0 10px}h3{font-size:15px;margin:10px 0 6px}
+h2{font-size:17px;margin:4px 0 10px}h3{font-size:15px;margin:12px 0 6px}
 .btn{background:var(--pri);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:14px;cursor:pointer;margin:3px 3px 3px 0}
-.btn.sec2{background:#e3ecee;color:var(--pri)}.btn.del{background:#f6dcd9;color:var(--alt)}
+.btn.s{background:#e3ecee;color:var(--pri)}.btn.del{background:#f6dcd9;color:var(--alt)}.btn.sm{padding:6px 10px;font-size:13px}
+.btn.on{outline:2px solid var(--pri)}
 input,select,textarea{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;font-size:14px;font-family:inherit;margin:3px 0 8px}
+input[type=checkbox]{width:auto;margin:0 6px 0 0}
 label{font-size:13px;color:var(--mut)}
-.row{display:flex;gap:8px}.row>*{flex:1}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}
 .mut{color:var(--mut);font-size:13px}
 .tl{position:relative;margin-left:10px;border-left:3px solid var(--pri2);padding-left:16px}
 .tli{position:relative;margin-bottom:14px}
 .tli:before{content:"";position:absolute;left:-24px;top:4px;width:13px;height:13px;border-radius:50%;background:var(--pri2);border:2px solid #fff}
 .tli.ev:before{background:#e67e22}
 .tli .d{font-weight:600;font-size:13px;color:var(--pri)}
-.tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:10px;background:#e3ecee;color:var(--pri);margin-right:4px}
-.tag.ev{background:#fdebd3;color:#a0522d}.tag.alt{background:#f6dcd9;color:var(--alt)}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{padding:6px;border-bottom:1px solid var(--bd);text-align:left}
+.tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:10px;background:#e3ecee;color:var(--pri);margin:0 4px 2px 0}
+.tag.ev{background:#fdebd3;color:#a0522d}.tag.alt{background:#f6dcd9;color:var(--alt)}.tag.w{background:#fff1cc;color:var(--warn)}.tag.x{background:#eee;color:#888}
+table{border-collapse:collapse;font-size:13px;width:100%}
+td,th{padding:6px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
+th{background:#f0f4f5;position:sticky;top:0}
+.tw{overflow-x:auto;max-height:70vh}
+.tw td:first-child,.tw th:first-child{position:sticky;left:0;background:#fff;z-index:1;font-weight:600}
+.tw th:first-child{background:#f0f4f5;z-index:2}
 .H{color:var(--alt);font-weight:600}.L{color:#2d6cdf;font-weight:600}
 mark{background:#ffe58a}
 #prog{display:none}.bar{height:8px;background:#e3ecee;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri2);width:0}
 svg text{font-size:10px;fill:#64767c}
-.doc{border-bottom:1px solid var(--bd);padding:8px 0}
+.doc{border-bottom:1px solid var(--bd);padding:10px 0}
+.doc.exc{opacity:.5}
 details summary{cursor:pointer;color:var(--pri);font-size:13px}
 pre{white-space:pre-wrap;font-size:12px;background:#f7f9fa;padding:8px;border-radius:6px;max-height:300px;overflow:auto}
-.warn{background:#fff6e0;border:1px solid #f0d28a;border-radius:8px;padding:10px;font-size:13px}
+.warn{background:#fff6e0;border:1px solid #f0d28a;border-radius:8px;padding:10px;font-size:13px;margin:6px 0}
+.danger{background:#fdecea;border:1px solid #f1b0a8;border-radius:8px;padding:10px;font-size:13px;margin:6px 0}
+.al{border-left:4px solid var(--alt);padding:8px 10px;margin:6px 0;background:#fff}
+.al.w{border-color:var(--warn)}.al.i{border-color:var(--pri2)}
+.mini{display:inline-block;width:100%;max-width:480px;vertical-align:top;margin:0 8px 14px 0}
+#pForm{display:none}
 </style>
 </head>
 <body>
-<header><h1>Prontuário Eletrônico Pessoal</h1><small>TrackingHealth · seus dados ficam só neste aparelho</small></header>
+<header><h1>Prontuário Eletrônico Pessoal</h1><small id="hdrPac">TrackingHealth · seus dados ficam só neste aparelho</small></header>
 <nav id="nav">
  <button data-s="docs" class="on">Documentos</button>
  <button data-s="linha">Linha do tempo</button>
  <button data-s="resumo">Resumo</button>
- <button data-s="exames">Exames</button>
+ <button data-s="evol">Evolutivo</button>
+ <button data-s="alertas">Alertas<span id="nAl"></span></button>
+ <button data-s="proc">Procedimentos</button>
  <button data-s="busca">Busca</button>
- <button data-s="eventos">Eventos</button>
  <button data-s="backup">Backup</button>
 </nav>
 <main>
@@ -60,14 +74,24 @@ pre{white-space:pre-wrap;font-size:12px;background:#f7f9fa;padding:8px;border-ra
 <!-- DOCUMENTOS -->
 <section id="docs" class="sec on">
  <div class="card">
-  <h2>Adicionar laudos e exames (PDF)</h2>
+  <h2>Paciente</h2>
+  <div class="row"><div><label>Nome completo do paciente</label><input id="pacNome" placeholder="Usado para alertar documentos de outra pessoa"></div>
+  <div><label>Data de nascimento</label><input id="pacNasc" type="date"></div></div>
+  <button class="btn s sm" id="bPac">Salvar paciente</button>
+ </div>
+ <div class="card">
+  <h2>Adicionar laudos e exames</h2>
+  <label>PDF</label>
   <input type="file" id="fin" accept="application/pdf" multiple>
-  <label><input type="checkbox" id="ocr" checked style="width:auto"> Ler PDFs escaneados (OCR; mais lento)</label>
+  <label>Foto do laudo (câmera ou galeria)</label>
+  <input type="file" id="fimg" accept="image/*" multiple>
+  <label><input type="checkbox" id="ocr" checked>Ler PDFs escaneados (OCR, mais lento)</label>
   <div id="prog"><p class="mut" id="progt"></p><div class="bar"><i id="progb"></i></div></div>
+  <div id="upAl"></div>
  </div>
  <div class="card">
   <h2>Documentos (<span id="ndocs">0</span>)</h2>
-  <p class="mut">Confira a data e o tipo detectados. Corrija se necessário — tudo é recalculado.</p>
+  <p class="mut">Confira data, tipo e nome. Desmarque "Incluir" para tirar um documento do relatório, linha do tempo, resumo e evolutivo (ele continua guardado).</p>
   <button class="btn" id="bMerge">Gerar PDF único em ordem cronológica</button>
   <div id="docList"></div>
  </div>
@@ -77,7 +101,7 @@ pre{white-space:pre-wrap;font-size:12px;background:#f7f9fa;padding:8px;border-ra
 <section id="linha" class="sec">
  <div class="card">
   <h2>Linha do tempo</h2>
-  <div class="row"><select id="tlF"><option value="">Tudo</option><option value="doc">Só documentos</option><option value="ev">Só eventos</option></select></div>
+  <select id="tlF"><option value="">Tudo</option><option value="doc">Só documentos</option><option value="ev">Só procedimentos e consultas</option></select>
   <div class="tl" id="tlBox"></div>
  </div>
 </section>
@@ -88,54 +112,79 @@ pre{white-space:pre-wrap;font-size:12px;background:#f7f9fa;padding:8px;border-ra
  <p class="warn">Resumo gerado por regras automáticas (palavras-chave, CID e faixas de referência gerais de adultos). Não substitui avaliação profissional.</p></div>
 </section>
 
-<!-- EXAMES -->
-<section id="exames" class="sec">
+<!-- EVOLUTIVO -->
+<section id="evol" class="sec">
  <div class="card">
-  <h2>Evolutivo de exames laboratoriais</h2>
-  <select id="exSel"></select>
-  <div id="exChart"></div>
-  <div id="exTab"></div>
+  <h2>Evolutivo dos exames de sangue</h2>
+  <label>Busca de exame</label>
+  <input id="exQ" placeholder="Digite: hemo, creat, pcr, tsh…" autocomplete="off">
+  <div id="exHit"></div>
+  <button class="btn sm on" id="mTab">Tabela</button><button class="btn sm s" id="mGraf">Gráfico</button>
+  <label style="margin-left:8px"><input type="checkbox" id="soAlt">Só exames com algum valor alterado</label>
+  <div id="evBox"></div>
+  <p class="mut">Vermelho ↑ acima e azul ↓ abaixo da referência geral de adultos.</p>
  </div>
- <div class="card"><h3>Conferir / corrigir valores</h3><p class="mut">Valores extraídos automaticamente. Apague os que foram lidos errado ou inclua manualmente.</p>
+ <div class="card"><details><summary><b>Conferir / corrigir valores</b></summary>
+  <p class="mut">Apague valores lidos errado ou inclua manualmente.</p>
   <div class="row"><select id="mAn"></select><input id="mVal" type="number" step="any" placeholder="Valor"><input id="mDt" type="date"></div>
   <button class="btn" id="bAddLab">Incluir valor</button>
-  <div id="labAll"></div>
+  <div id="labAll"></div></details>
  </div>
+</section>
+
+<!-- ALERTAS -->
+<section id="alertas" class="sec">
+ <div class="card">
+  <h2>Alertas de monitoramento</h2>
+  <p class="mut">O que precisa ser reavaliado na próxima consulta. Considera os últimos <select id="alJan" style="width:auto;display:inline-block"><option value="90">3 meses</option><option value="180" selected>6 meses</option><option value="365">12 meses</option></select></p>
+  <div id="alBox"></div>
+  <button class="btn" id="bAlPdf">Baixar lista para a próxima consulta (PDF)</button>
+ </div>
+</section>
+
+<!-- PROCEDIMENTOS -->
+<section id="proc" class="sec">
+ <div class="card">
+  <h2>Procedimentos e consultas</h2>
+  <button class="btn" id="bNovo">+ Abrir novo (agora)</button>
+  <button class="btn s" id="bAjuste">Ajuste de eventos (data e hora manual)</button>
+  <div id="pForm">
+   <h3 id="pFt"></h3>
+   <input type="hidden" id="pId">
+   <div class="row"><div><label>Data</label><input type="date" id="pDt"></div><div><label>Hora</label><input type="time" id="pHr"></div></div>
+   <div class="row"><div><label>Tipo</label>
+   <select id="pTp"><option>Consulta</option><option>Procedimento</option><option>Cirurgia</option><option>Exame</option><option>Internação</option><option>Alta</option><option>Emergência</option><option>Sintoma</option><option>Início de medicação</option><option>Suspensão de medicação</option><option>Queda</option><option>Outro</option></select></div>
+   <div><label>Local</label><input id="pLo" placeholder="Hospital, clínica, domicílio…"></div></div>
+   <label>Evento</label><input id="pTi" placeholder="Ex.: Consulta com cardiologista">
+   <label>Descrição</label><textarea id="pDe" rows="3"></textarea>
+   <label>Prescrições / condutas</label><textarea id="pPr" rows="3" placeholder="Medicações, doses, orientações, exames pedidos"></textarea>
+   <label>Desfecho</label><textarea id="pDf" rows="2"></textarea>
+   <label>Anexar documentos (PDF ou foto) — vão para a linha do tempo</label>
+   <input type="file" id="pFiles" accept="application/pdf,image/*" multiple>
+   <div id="pAnex" class="mut"></div>
+   <button class="btn" id="bPSave">Salvar</button><button class="btn s" id="bPCancel">Cancelar</button>
+  </div>
+ </div>
+ <div class="card"><h2>Registros</h2><div id="pList"></div></div>
 </section>
 
 <!-- BUSCA -->
 <section id="busca" class="sec">
  <div class="card">
-  <h2>Busca</h2>
-  <input id="q" placeholder="Ex.: hemoglobina, tomografia, creatinina, pneumonia…">
+  <h2>Busca geral</h2>
+  <input id="q" placeholder="Ex.: tomografia, pneumonia, cardiologista…">
   <div id="sug" class="mut"></div>
   <div id="qRes"></div>
  </div>
-</section>
-
-<!-- EVENTOS -->
-<section id="eventos" class="sec">
- <div class="card">
-  <h2>Registrar evento</h2>
-  <input type="hidden" id="eId">
-  <div class="row"><div><label>Data</label><input type="date" id="eDt"></div><div><label>Hora</label><input type="time" id="eHr"></div></div>
-  <label>Tipo</label>
-  <select id="eTp"><option>Sintoma</option><option>Consulta</option><option>Internação</option><option>Alta</option><option>Cirurgia/Procedimento</option><option>Emergência</option><option>Início de medicação</option><option>Suspensão de medicação</option><option>Queda</option><option>Outro</option></select>
-  <label>Título</label><input id="eTi" placeholder="Ex.: Febre e tosse">
-  <label>Descrição</label><textarea id="eDe" rows="3"></textarea>
-  <label>Desfecho</label><textarea id="eDf" rows="2" placeholder="Ex.: Melhora com antibiótico, alta em 5 dias"></textarea>
-  <button class="btn" id="bEv">Salvar evento</button><button class="btn sec2" id="bEvC">Limpar</button>
- </div>
- <div class="card"><h2>Eventos registrados</h2><div id="evList"></div></div>
 </section>
 
 <!-- BACKUP -->
 <section id="backup" class="sec">
  <div class="card">
   <h2>Backup</h2>
-  <p class="mut">Os dados ficam guardados apenas no navegador deste aparelho. Faça backup periódico (o arquivo inclui os PDFs).</p>
+  <p class="mut">Os dados ficam guardados apenas no navegador deste aparelho. Faça backup periódico (inclui PDFs e fotos).</p>
   <button class="btn" id="bExp">Exportar backup (.json)</button>
-  <button class="btn sec2" id="bCsv">Exportar exames (.csv)</button>
+  <button class="btn s" id="bCsv">Exportar exames (.csv)</button>
   <h3>Restaurar</h3><input type="file" id="fImp" accept=".json">
   <h3>Apagar tudo</h3><button class="btn del" id="bWipe">Apagar todos os dados deste aparelho</button>
  </div>
@@ -149,10 +198,11 @@ pre{white-space:pre-wrap;font-size:12px;background:#f7f9fa;padding:8px;border-ra
 "use strict";
 pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';
 
-/* ================= BANCO LOCAL (IndexedDB) ================= */
+/* ================= BANCO LOCAL ================= */
+const STORES=['docs','files','events','labs','cfg'];
 const DB={db:null,
- open(){return new Promise((ok,er)=>{const r=indexedDB.open('prontuarioTH',1);
-  r.onupgradeneeded=e=>{const d=e.target.result;['docs','files','events','labs'].forEach(s=>d.createObjectStore(s,{keyPath:'id'}));};
+ open(){return new Promise((ok,er)=>{const r=indexedDB.open('prontuarioTH',2);
+  r.onupgradeneeded=e=>{const d=e.target.result;STORES.forEach(s=>{if(!d.objectStoreNames.contains(s))d.createObjectStore(s,{keyPath:'id'})});};
   r.onsuccess=()=>{this.db=r.result;ok()};r.onerror=()=>er(r.error);});},
  tx(s,m){return this.db.transaction(s,m).objectStore(s)},
  all(s){return new Promise(ok=>{const r=this.tx(s,'readonly').getAll();r.onsuccess=()=>ok(r.result)})},
@@ -162,12 +212,15 @@ const DB={db:null,
  clear(s){return new Promise(ok=>{const r=this.tx(s,'readwrite').clear();r.onsuccess=()=>ok()})}
 };
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const fmtD=d=>d?d.split('-').reverse().join('/'):'sem data';
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const agoraH=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
+const diasAtras=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.toISOString().slice(0,10);};
+const $=id=>document.getElementById(id);
 
 /* ================= DICIONÁRIOS ================= */
-// Exames: nome, sinônimos (regex sobre texto normalizado), unidade, ref. adulto [min,max]
 const AN=[
  ['Hemoglobina',['hemoglobina','hb'],'g/dL',[12,17.5]],
  ['Hematócrito',['hematocrito','ht'],'%',[36,52]],
@@ -193,7 +246,7 @@ const AN=[
  ['Colesterol total',['colesterol total'],'mg/dL',[0,190]],
  ['HDL',['hdl(?:[ -]colesterol)?','colesterol hdl'],'mg/dL',[40,200]],
  ['LDL',['ldl(?:[ -]colesterol)?','colesterol ldl'],'mg/dL',[0,130]],
- ['Triglicerídeos',['triglicerides','triglicerideos','triglicerídeos'],'mg/dL',[0,150]],
+ ['Triglicerídeos',['triglicerides','triglicerideos'],'mg/dL',[0,150]],
  ['TSH',['tsh','hormonio tireoestimulante'],'µUI/mL',[0.4,4.5]],
  ['T4 livre',['t4 livre','t4l'],'ng/dL',[0.8,1.8]],
  ['Ácido úrico',['acido urico'],'mg/dL',[2.5,7]],
@@ -207,233 +260,345 @@ const AN=[
  ['BNP',['nt[ -]?pro[ -]?bnp','bnp'],'pg/mL',[0,125]],
  ['Lactato',['lactato'],'mmol/L',[0.5,2.2]],
  ['PSA',['psa total','psa'],'ng/mL',[0,4]]
-].map(([n,s,u,r])=>({n,re:new RegExp('(?:^|[^a-z0-9])(?:'+s.join('|')+')(?![a-z0-9])[^\\n0-9]{0,40}?(\\d{1,3}(?:\\.\\d{3})+(?:,\\d+)?|\\d+(?:[.,]\\d+)?)','g'),u,r}));
+].map(([n,s,u,r])=>({n,s,u,r,re:new RegExp('(?:^|[^a-z0-9])(?:'+s.join('|')+')(?![a-z0-9])[^\\n0-9]{0,40}?(\\d{1,3}(?:\\.\\d{3})+(?:,\\d+)?|\\d+(?:[.,]\\d+)?)','g')}));
+const ORD=Object.fromEntries(AN.map((a,i)=>[a.n,i]));
 
 const TIPOS=[
- ['Exame laboratorial',/hemograma|bioquimica|resultado de exame|valores de referencia|laboratorio|coleta/],
- ['Imagem',/tomografia|ressonancia|ultrassonografia|ultrassom|ecografia|radiografia|raio[ -]?x|rx de|ecocardiograma|mamografia|densitometria|angiotomografia|cintilografia/],
- ['Cardiológico',/eletrocardiograma|holter|mapa 24|teste ergometrico/],
- ['Internação/Alta',/sumario de alta|resumo de alta|internacao|admissao hospitalar|alta hospitalar/],
- ['Cirurgia/Procedimento',/descricao cirurgica|relatorio cirurgico|procedimento realizado|anatomopatologico|biopsia/],
- ['Receita',/receituario|prescricao|uso oral|tomar \d/],
- ['Atestado/Relatório',/atestado|relatorio medico|declaracao/],
+ ['Exame laboratorial',/hemograma|bioquimica|resultado de exame|valores de referencia|laboratorio|material: sangue|coleta/],
+ ['Laudo de imagem',/tomografia|ressonancia|ultrassonografia|ultrassom|ecografia|radiografia|raio[ -]?x|rx de|ecocardiograma|mamografia|densitometria|cintilografia|doppler/],
+ ['Laudo cardiológico',/eletrocardiograma|holter|mapa 24|teste ergometrico/],
+ ['Sumário de alta',/sumario de alta|resumo de alta|alta hospitalar/],
+ ['Relatório de internação',/internacao|admissao hospitalar|evolucao medica/],
+ ['Descrição cirúrgica',/descricao cirurgica|relatorio cirurgico|ato cirurgico/],
+ ['Laudo anatomopatológico',/anatomopatologico|histopatologico|biopsia/],
+ ['Receita',/receituario|prescricao|uso oral|uso continuo|tomar \d/],
+ ['Atestado',/atestado/],
+ ['Relatório médico',/relatorio medico|declaracao medica|parecer/],
  ['Laudo',/laudo|conclusao|impressao diagnostica/]
 ];
-const DIAG=['hipertensao arterial','diabetes mellitus','diabetes','insuficiencia cardiaca','insuficiencia renal','doenca renal cronica','fibrilacao atrial','infarto','acidente vascular cerebral','avc','dpoc','asma','pneumonia','covid-19','covid','sepse','anemia','hipotireoidismo','hipertireoidismo','dislipidemia','obesidade','cancer','neoplasia','carcinoma','metastase','embolia pulmonar','trombose venosa profunda','tvp','cirrose','esteatose hepatica','demencia','alzheimer','parkinson','epilepsia','depressao','ansiedade','osteoporose','artrose','hernia de disco','nodulo','cisto','litiase','calculo renal','infeccao urinaria','derrame pleural','cardiomegalia','estenose','aneurisma','insuficiencia respiratoria','lesao por pressao','disfagia','desnutricao'];
+const TIPOLIST=[...TIPOS.map(t=>t[0]),'Outro documento de saúde','Não é documento de saúde'];
+const EXAMES_IMG=[['tomografia','Tomografia'],['angiotomografia','Angiotomografia'],['ressonancia','Ressonância magnética'],['ultrassonografia','Ultrassonografia'],['ultrassom','Ultrassonografia'],['ecografia','Ecografia'],['radiografia','Radiografia'],['raio[ -]?x','Raio-X'],['ecocardiograma','Ecocardiograma'],['doppler','Doppler'],['mamografia','Mamografia'],['densitometria','Densitometria óssea'],['cintilografia','Cintilografia'],['eletrocardiograma','Eletrocardiograma'],['holter','Holter 24h'],['mapa 24','MAPA 24h'],['teste ergometrico','Teste ergométrico'],['endoscopia','Endoscopia'],['colonoscopia','Colonoscopia'],['espirometria','Espirometria'],['polissonografia','Polissonografia'],['eletroencefalograma','Eletroencefalograma'],['eletroneuromiografia','Eletroneuromiografia']];
+const REGIOES=['torax','abdome total','abdome superior','abdome','pelve','cranio','cranio-encefalo','coluna cervical','coluna toracica','coluna lombar','coluna','joelho','ombro','quadril','mama','mamas','tireoide','rins','vias urinarias','prostata','carotidas','membros inferiores','membro inferior','membro superior','pescoco','seios da face','coracao','figado','torax e abdome'];
+const REGNOME=s=>s.replace('torax','tórax').replace('cranio','crânio').replace('toracica','torácica').replace('pescoco','pescoço').replace('coracao','coração').replace('figado','fígado').replace('tireoide','tireoide').replace('prostata','próstata').replace('carotidas','carótidas').replace('urinarias','urinárias');
+const LABPAINEIS=[['hemograma','Hemograma'],['bioquimica','Bioquímica'],['coagulograma','Coagulograma'],['lipidograma|perfil lipidico','Perfil lipídico'],['gasometria','Gasometria'],['urina tipo|eas|sumario de urina','Urina (EAS)'],['urocultura','Urocultura'],['hemocultura','Hemocultura'],['funcao tireoidiana|tsh','Tireoide'],['funcao renal','Função renal'],['funcao hepatica|hepatograma','Função hepática']];
+const DIAG=['hipertensao arterial','diabetes mellitus','diabetes','insuficiencia cardiaca','insuficiencia renal','doenca renal cronica','fibrilacao atrial','infarto','acidente vascular cerebral','avc','dpoc','asma','pneumonia','covid-19','sepse','anemia','hipotireoidismo','hipertireoidismo','dislipidemia','obesidade','cancer','neoplasia','carcinoma','metastase','embolia pulmonar','trombose venosa profunda','cirrose','esteatose hepatica','demencia','alzheimer','parkinson','epilepsia','depressao','ansiedade','osteoporose','artrose','hernia de disco','nodulo','cisto','litiase','calculo renal','infeccao urinaria','derrame pleural','cardiomegalia','estenose','aneurisma','insuficiencia respiratoria','lesao por pressao','disfagia','desnutricao','atelectasia','consolidacao','fratura'];
 const CIDre=/\b(?:cid(?:-?10)?[:\s]*)([A-TV-Z]\d{2}(?:\.\d)?)\b/gi;
+const SAUDE=['paciente','exame','laudo','medico','medica','crm','diagnostico','resultado','referencia','mg/dl','g/dl','hospital','clinica','laboratorio','cid','prescri','saude','conclusao','tecnica','coleta','material','sintoma','internacao','receituario','atestado','tratamento','consulta','dr.','dra.','crefito','coren','exame fisico','anamnese','impressao','achados'];
 
 /* ================= EXTRAÇÃO ================= */
 const MES={janeiro:1,fevereiro:2,marco:3,abril:4,maio:5,junho:6,julho:7,agosto:8,setembro:9,outubro:10,novembro:11,dezembro:12};
-function datas(t){
- const out=[];const n=norm(t);
+function datas(t){const out=[];const n=norm(t);
  const re=/(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4}|\d{2})\b/g;let m;
  while((m=re.exec(n))){let d=+m[1],mo=+m[2],y=+m[3];if(y<100)y+=y>50?1900:2000;
   if(d>=1&&d<=31&&mo>=1&&mo<=12&&y>=1950&&y<=new Date().getFullYear()+1){
    let ctx=n.slice(Math.max(0,m.index-40),m.index);ctx=ctx.slice(ctx.lastIndexOf('\n')+1);ctx=ctx.split(/\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4}/).pop();
-   let w=1;if(/coleta|realizad|exame em|data do exame|data:|emissao|atendimento|liberad|internac|admissao|data da alta/.test(ctx))w=5;
+   let w=1;if(/coleta|realizad|exame em|data do exame|data:|emissao|atendimento|liberad|internac|admissao|data da alta|data do laudo/.test(ctx))w=5;
    if(/nascimento|nasc\.|dn[:\s]|validade|impress/.test(ctx))w=-10;
    out.push({iso:`${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`,w});}}
  const re2=/(\d{1,2}) de (janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro) de (\d{4})/g;
  while((m=re2.exec(n)))out.push({iso:`${m[3]}-${String(MES[m[2]]).padStart(2,'0')}-${String(m[1]).padStart(2,'0')}`,w:2});
- return out;
-}
+ return out;}
 function melhorData(t){const ds=datas(t).filter(x=>x.w>0);if(!ds.length)return '';
  const sc={};ds.forEach(x=>sc[x.iso]=(sc[x.iso]||0)+x.w);return Object.entries(sc).sort((a,b)=>b[1]-a[1])[0][0];}
-function tipo(t){const n=norm(t);for(const[k,r]of TIPOS)if(r.test(n))return k;return 'Outro';}
-function titulo(t,nome){const ls=t.split('\n').map(s=>s.trim()).filter(s=>s.length>6&&s.length<90);
- const k=ls.find(l=>/tomografia|ressonan|ultrass|radiograf|hemograma|laudo|relat|sumario|ecocard|eletrocard|exame|bioquim|bi[oó]psia|receitu/i.test(l));
- return (k||nome.replace(/\.pdf$/i,'')).slice(0,90);}
+function tipo(t){const n=norm(t);for(const[k,r]of TIPOS)if(r.test(n))return k;return 'Outro documento de saúde';}
+function scoreSaude(t){const n=norm(t);return SAUDE.filter(k=>n.includes(k)).length+(AN.some(a=>{a.re.lastIndex=0;return a.re.test(n)})?2:0);}
+function nomeDoc(tp,t){const n=norm(t);
+ if(tp==='Exame laboratorial'){const p=LABPAINEIS.filter(([r])=>new RegExp('\\b('+r+')\\b').test(n)).map(x=>x[1]);
+  if(p.length)return 'Exame laboratorial – '+[...new Set(p)].slice(0,3).join(', ');
+  const a=extrairLabs(t).map(x=>x.an);return a.length?'Exame laboratorial – '+a.slice(0,3).join(', ')+(a.length>3?'…':''):'Exame laboratorial';}
+ for(const[r,nm]of EXAMES_IMG){const m=n.match(new RegExp('\\b'+r+'(?: computadorizada| magnetica| com contraste| sem contraste)*(?:\\s+(?:de|do|da|dos|das))?\\s+([a-z\\- ]{3,22})'));
+  if(m||new RegExp('\\b'+r).test(n)){let reg='';if(m){const tail=m[1];reg=REGIOES.find(x=>tail.startsWith(x))||'';}
+   const pre=/^Laudo/.test(tp)?'Laudo – ':'';return pre+nm+(reg?(/^(a|o)/.test(reg)?' de ':' de ')+REGNOME(reg):'');}}
+ return tp;}
+function nomePaciente(t){const m=t.match(/(?:paciente|nome do paciente|nome|cliente)\s*[:\-]\s*([A-Za-zÀ-ÿ' ]{5,70})/i);if(!m)return '';
+ let s=m[1].split(/\s{2,}|\b(?:data|idade|sexo|nasc|dn|cpf|rg|prontu|conv[eê]nio|m[eé]dico|crm|registro|atendimento|leito)\b/i)[0].trim();
+ return s.split(/\s+/).length>=2?s:'';}
+function mesmaPessoa(a,b){const ta=norm(a).split(/\s+/).filter(w=>w.length>2&&!['dos','das','de','da','do'].includes(w));const tb=new Set(norm(b).split(/\s+/));
+ if(!ta.length)return true;const c=ta.filter(w=>tb.has(w)).length;return c>=Math.min(2,ta.length)&&tb.has(ta[0]);}
 function num(s){s=s.replace(/\.(?=\d{3}(\D|$))/g,'');return parseFloat(s.replace(',','.'));}
 function extrairLabs(t){const n=norm(t).replace(/[ \t]+/g,' ');const r=[];
  for(const a of AN){a.re.lastIndex=0;let m;const seen=new Set();
-  while((m=a.re.exec(n))){let v=num(m[1]);if(isNaN(v))continue;
-   if(a.u==='/mm³'&&v<1000)v*=1000; // 7,5 mil → 7500
+  while((m=a.re.exec(n))){let v=num(m[1]);if(isNaN(v))continue;if(a.u==='/mm³'&&v<1000)v*=1000;
    if(seen.has(a.n))continue;seen.add(a.n);r.push({an:a.n,v});}}
  return r;}
 function diagnosticos(t){const n=norm(t);const f=new Set();
- for(const d of DIAG){if(new RegExp('\\b'+d+'\\b').test(n)){
-  const ctx=n.slice(Math.max(0,n.search(new RegExp('\\b'+d))-30),n.search(new RegExp('\\b'+d)));
-  if(!/sem |ausencia de|nega |negativo para|descartad/.test(ctx))f.add(d);}}
- const cids=[...t.matchAll(CIDre)].map(m=>m[1].toUpperCase());
- return {diag:[...f],cids:[...new Set(cids)]};}
+ for(const d of DIAG){const re=new RegExp('\\b'+d+'\\b');const i=n.search(re);if(i>=0){const ctx=n.slice(Math.max(0,i-30),i);
+  if(!/sem |ausencia de|nega |negativo para|descartad|nao ha /.test(ctx))f.add(d);}}
+ return {diag:[...f],cids:[...new Set([...t.matchAll(CIDre)].map(m=>m[1].toUpperCase()))]};}
 
-/* ================= LEITURA DE PDF ================= */
+/* ================= LEITURA ================= */
 let tessW=null;
 async function getTess(){if(tessW)return tessW;
- tessW=await Tesseract.createWorker('por',1,{workerPath:'lib/tess/worker.min.js',corePath:'lib/tess/',langPath:'lib/tess/lang',gzip:true,workerBlobURL:false});
- return tessW;}
+ tessW=await Tesseract.createWorker('por',1,{workerPath:'lib/tess/worker.min.js',corePath:'lib/tess/',langPath:'lib/tess/lang',gzip:true,workerBlobURL:false});return tessW;}
 async function lerPDF(buf,onp){
- const pdf=await pdfjsLib.getDocument({data:buf.slice(0)}).promise;let txt='';let ocrUsed=false;
+ const pdf=await pdfjsLib.getDocument({data:buf.slice(0)}).promise;let txt='',ocrUsed=false;
  for(let i=1;i<=pdf.numPages;i++){const p=await pdf.getPage(i);const c=await p.getTextContent();
   let lastY=null,pt='';for(const it of c.items){if(lastY!==null&&Math.abs(it.transform[5]-lastY)>3)pt+='\n';else if(pt)pt+=' ';pt+=it.str;lastY=it.transform[5];}
-  if(pt.replace(/\s/g,'').length<40&&document.getElementById('ocr').checked){
-   onp&&onp(`OCR página ${i}/${pdf.numPages}…`);
+  if(pt.replace(/\s/g,'').length<40&&$('ocr').checked){onp&&onp(`OCR página ${i}/${pdf.numPages}…`);
    const vp=p.getViewport({scale:2});const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
-   await p.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
-   const w=await getTess();const r=await w.recognize(cv);pt=r.data.text;ocrUsed=true;}
+   await p.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;pt=(await (await getTess()).recognize(cv)).data.text;ocrUsed=true;}
   txt+=pt+'\n\n';}
  return {txt,pages:pdf.numPages,ocrUsed};}
+async function lerImagem(file,onp){
+ const bmp=await createImageBitmap(file);const k=Math.min(1,2000/Math.max(bmp.width,bmp.height));
+ const cv=document.createElement('canvas');cv.width=Math.round(bmp.width*k);cv.height=Math.round(bmp.height*k);
+ const ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(bmp,0,0,cv.width,cv.height);
+ onp&&onp('lendo texto da foto (OCR)…');const txt=(await (await getTess()).recognize(cv)).data.text;
+ const blob=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',0.85));
+ return {txt,pages:1,ocrUsed:true,buf:await blob.arrayBuffer(),mime:'image/jpeg'};}
 
-/* ================= UPLOAD ================= */
-const $=id=>document.getElementById(id);
-$('fin').onchange=async e=>{const fs=[...e.target.files];if(!fs.length)return;
- $('prog').style.display='block';
- for(let k=0;k<fs.length;k++){const f=fs[k];
-  const setp=s=>{$('progt').textContent=`(${k+1}/${fs.length}) ${f.name} — ${s}`;$('progb').style.width=(k/fs.length*100)+'%'};
-  setp('lendo…');
-  try{const buf=await f.arrayBuffer();const r=await lerPDF(buf,setp);const id=uid();
-   const dg=diagnosticos(r.txt);
-   await DB.put('files',{id,buf});
-   await DB.put('docs',{id,nome:f.name,data:melhorData(r.txt),tipo:tipo(r.txt),titulo:titulo(r.txt,f.name),txt:r.txt,pages:r.pages,ocr:r.ocrUsed,diag:dg.diag,cids:dg.cids,add:new Date().toISOString()});
+/* ================= PROCESSAMENTO ================= */
+async function processar(files,extra={}){const ids=[];const avisos=[];
+ if(!files.length)return {ids,avisos};$('prog').style.display='block';
+ for(let k=0;k<files.length;k++){const f=files[k];
+  const setp=s=>{$('progt').textContent=`(${k+1}/${files.length}) ${f.name} — ${s}`;$('progb').style.width=(k/files.length*100)+'%'};setp('lendo…');
+  try{let r,buf,mime;
+   if(/^image\//.test(f.type)){r=await lerImagem(f,setp);buf=r.buf;mime=r.mime;}
+   else{buf=await f.arrayBuffer();r=await lerPDF(buf,setp);mime='application/pdf';}
+   const id=uid();const dg=diagnosticos(r.txt);let tp=tipo(r.txt);const sc=scoreSaude(r.txt);
+   const pac=nomePaciente(r.txt);const ref=S.cfg.nome||'';
+   const outra=!!(ref&&pac&&!mesmaPessoa(ref,pac));const naoSaude=sc<2;
+   const nt=norm(r.txt).replace(/\s+/g,'');const dup=nt.length>30&&S.docs.find(x=>norm(x.txt).replace(/\s+/g,'')===nt);
+   if(naoSaude)tp='Não é documento de saúde';
+   const d={id,arq:f.name,mime,data:melhorData(r.txt)||extra.data||'',tipo:tp,titulo:naoSaude?'Documento não identificado':nomeDoc(tp,r.txt),
+    txt:r.txt,pages:r.pages,ocr:r.ocrUsed,diag:dg.diag,cids:dg.cids,pac,outra,naoSaude,dup:!!dup,incluir:!(outra||naoSaude||dup),proc:extra.proc||null,add:new Date().toISOString()};
+   await DB.put('files',{id,buf,mime});await DB.put('docs',d);
    for(const l of extrairLabs(r.txt))await DB.put('labs',{id:uid(),doc:id,an:l.an,v:l.v});
-  }catch(err){alert('Falha ao ler '+f.name+': '+err.message);}}
+   ids.push(id);S.docs.push(d);
+   if(dup)avisos.push(`<b>${esc(f.name)}</b>: parece duplicado de “${esc(dup.titulo)}”. Foi marcado como não incluído.`);
+   if(outra)avisos.push(`<b>${esc(f.name)}</b>: parece ser de outra pessoa (“${esc(pac)}”). Foi marcado como não incluído.`);
+   if(naoSaude)avisos.push(`<b>${esc(f.name)}</b>: não parece ser documento de saúde. Foi marcado como não incluído.`);
+  }catch(err){avisos.push(`<b>${esc(f.name)}</b>: falha na leitura (${esc(err.message)}).`);}}
  $('progb').style.width='100%';$('progt').textContent='Concluído.';setTimeout(()=>$('prog').style.display='none',1500);
- e.target.value='';render();};
+ return {ids,avisos};}
+async function upload(e){const {avisos}=await processar([...e.target.files]);e.target.value='';
+ $('upAl').innerHTML=avisos.length?`<div class="danger">⚠️ Atenção:<br>${avisos.join('<br>')}</div>`:'';await render();}
+$('fin').onchange=upload;$('fimg').onchange=upload;
 
-/* ================= RENDER ================= */
-let S={docs:[],events:[],labs:[]};
-async function load(){S.docs=await DB.all('docs');S.events=await DB.all('events');S.labs=await DB.all('labs');}
-function labData(l){if(l.data)return l.data;const d=S.docs.find(x=>x.id===l.doc);return d?d.data:'';}
-async function render(){await load();rDocs();rTL();rRes();rEx();rEv();}
-
-function rDocs(){const ds=[...S.docs].sort((a,b)=>(a.data||'9')<(b.data||'9')?-1:1);$('ndocs').textContent=ds.length;
- $('docList').innerHTML=ds.map(d=>`<div class="doc">
-  <b>${esc(d.titulo)}</b> <span class="mut">(${esc(d.nome)}, ${d.pages} pág.${d.ocr?', OCR':''})</span>
-  <div class="row"><input type="date" value="${d.data}" onchange="upDoc('${d.id}','data',this.value)">
-  <select onchange="upDoc('${d.id}','tipo',this.value)">${[...TIPOS.map(t=>t[0]),'Outro'].map(t=>`<option ${t===d.tipo?'selected':''}>${t}</option>`).join('')}</select></div>
-  <input value="${esc(d.titulo)}" onchange="upDoc('${d.id}','titulo',this.value)">
-  ${!d.data?'<span class="tag alt">Data não detectada — informe</span>':''}
-  <details><summary>Ver texto extraído</summary><pre>${esc(d.txt.slice(0,6000))}</pre></details>
-  <button class="btn sec2" onclick="abrir('${d.id}')">Abrir PDF</button><button class="btn del" onclick="delDoc('${d.id}')">Excluir</button></div>`).join('')||'<p class="mut">Nenhum documento ainda.</p>';}
-window.upDoc=async(id,k,v)=>{const d=await DB.get('docs',id);d[k]=v;await DB.put('docs',d);render();};
-window.delDoc=async id=>{if(!confirm('Excluir este documento?'))return;await DB.del('docs',id);await DB.del('files',id);
- for(const l of S.labs.filter(l=>l.doc===id))await DB.del('labs',l.id);render();};
-window.abrir=async id=>{const f=await DB.get('files',id);const u=URL.createObjectURL(new Blob([f.buf],{type:'application/pdf'}));window.open(u,'_blank');};
-
-function itens(){return [...S.docs.map(d=>({k:'doc',d:d.data,h:'',o:d})),...S.events.map(e=>({k:'ev',d:e.data,h:e.hora||'',o:e}))]
- .sort((a,b)=>((a.d||'9999')+a.h)<((b.d||'9999')+b.h)?-1:1);}
-function rTL(){const f=$('tlF').value;let y='';
- $('tlBox').innerHTML=itens().filter(i=>!f||i.k===f).map(i=>{const yy=(i.d||'????').slice(0,4);const hd=yy!==y?`<h3>${yy==='????'?'Sem data':yy}</h3>`:'';y=yy;
-  if(i.k==='doc'){const d=i.o;const al=S.labs.filter(l=>l.doc===d.id).filter(isAlt);
-   return hd+`<div class="tli"><div class="d">${fmtD(d.data)}</div><span class="tag">${esc(d.tipo)}</span><b>${esc(d.titulo)}</b>
-   ${d.diag.length?`<div class="mut">Achados: ${d.diag.map(esc).join(', ')}</div>`:''}
-   ${al.length?`<div>${al.map(l=>`<span class="tag alt">${esc(l.an)} ${fmtV(l.v)}</span>`).join('')}</div>`:''}
-   <button class="btn sec2" onclick="abrir('${d.id}')">Abrir</button></div>`;}
-  const e=i.o;return hd+`<div class="tli ev"><div class="d">${fmtD(e.data)} ${esc(e.hora||'')}</div><span class="tag ev">${esc(e.tipo)}</span><b>${esc(e.titulo)}</b>
-   ${e.desc?`<div>${esc(e.desc)}</div>`:''}${e.desf?`<div class="mut"><b>Desfecho:</b> ${esc(e.desf)}</div>`:''}</div>`;}).join('')||'<p class="mut">Nada registrado.</p>';}
-$('tlF').onchange=rTL;
-
+/* ================= ESTADO ================= */
+let S={docs:[],events:[],labs:[],cfg:{}};
+async function load(){S.docs=await DB.all('docs');S.events=await DB.all('events');S.labs=await DB.all('labs');S.cfg=(await DB.get('cfg','pac'))||{id:'pac'};}
+const docsInc=()=>S.docs.filter(d=>d.incluir!==false);
+const docById=id=>S.docs.find(d=>d.id===id);
+function labData(l){if(l.data)return l.data;const d=docById(l.doc);return d?d.data:'';}
+function labsInc(){return S.labs.filter(l=>!l.doc||(docById(l.doc)&&docById(l.doc).incluir!==false)).map(l=>({...l,d:labData(l)})).filter(l=>l.d);}
 const anOf=n=>AN.find(a=>a.n===n);
 const fmtV=v=>Number(v).toLocaleString('pt-BR',{maximumFractionDigits:2});
-function isAlt(l){const a=anOf(l.an);return a&&(l.v<a.r[0]||l.v>a.r[1]);}
 function flag(l){const a=anOf(l.an);if(!a)return '';return l.v>a.r[1]?'H':l.v<a.r[0]?'L':'';}
+const isAlt=l=>!!flag(l);
+const refTxt=a=>`${fmtV(a.r[0])}–${fmtV(a.r[1])} ${a.u}`;
+async function render(){await load();
+ $('pacNome').value=S.cfg.nome||'';$('pacNasc').value=S.cfg.nasc||'';
+ $('hdrPac').textContent=S.cfg.nome?`Paciente: ${S.cfg.nome}`:'TrackingHealth · seus dados ficam só neste aparelho';
+ rDocs();rTL();rRes();rEvol();rAl();rProc();}
 
-function rRes(){const D=S.docs,E=S.events;
- if(!D.length&&!E.length){$('resBox').innerHTML='<p class="mut">Adicione documentos ou eventos.</p>';return;}
+/* ================= PACIENTE ================= */
+$('bPac').onclick=async()=>{const nome=$('pacNome').value.trim();await DB.put('cfg',{id:'pac',nome,nasc:$('pacNasc').value});
+ await load();for(const d of S.docs){if(d.pac){const o=!!(nome&&!mesmaPessoa(nome,d.pac));if(o!==d.outra){d.outra=o;if(o)d.incluir=false;await DB.put('docs',d);}}}
+ render();};
+
+/* ================= DOCUMENTOS ================= */
+function rDocs(){const ds=[...S.docs].sort((a,b)=>(a.data||'9')<(b.data||'9')?-1:1);$('ndocs').textContent=ds.length;
+ $('docList').innerHTML=ds.map(d=>`<div class="doc ${d.incluir===false?'exc':''}">
+  <label style="color:var(--txt)"><input type="checkbox" ${d.incluir!==false?'checked':''} onchange="upDoc('${d.id}','incluir',this.checked)"><b>Incluir</b></label>
+  ${d.outra?`<span class="tag alt">⚠️ Outra pessoa: ${esc(d.pac)}</span>`:''}${d.naoSaude?'<span class="tag alt">⚠️ Não parece documento de saúde</span>':''}${d.dup?'<span class="tag w">Possível duplicado</span>':''}
+  ${!d.data?'<span class="tag w">Data não detectada</span>':''}${d.proc?'<span class="tag ev">Anexo de procedimento</span>':''}
+  <label>Nome do documento</label><input value="${esc(d.titulo)}" onchange="upDoc('${d.id}','titulo',this.value)">
+  <div class="row"><input type="date" value="${d.data}" onchange="upDoc('${d.id}','data',this.value)">
+  <select onchange="upDoc('${d.id}','tipo',this.value)">${TIPOLIST.map(t=>`<option ${t===d.tipo?'selected':''}>${t}</option>`).join('')}</select></div>
+  <div class="mut">${d.mime&&d.mime.startsWith('image')?'Foto':'PDF'} · ${d.pages} pág.${d.ocr?' · OCR':''}${d.pac?' · paciente lido: '+esc(d.pac):''}</div>
+  <details><summary>Ver texto extraído</summary><pre>${esc(d.txt.slice(0,6000))}</pre></details>
+  <button class="btn s sm" onclick="abrir('${d.id}')">Abrir</button><button class="btn del sm" onclick="delDoc('${d.id}')">Excluir</button></div>`).join('')||'<p class="mut">Nenhum documento ainda.</p>';}
+window.upDoc=async(id,k,v)=>{const d=await DB.get('docs',id);d[k]=v;if(k==='tipo'&&v!=='Não é documento de saúde')d.naoSaude=false;await DB.put('docs',d);render();};
+window.delDoc=async id=>{if(!confirm('Excluir definitivamente este documento?'))return;await DB.del('docs',id);await DB.del('files',id);
+ for(const l of S.labs.filter(l=>l.doc===id))await DB.del('labs',l.id);
+ for(const e of S.events.filter(e=>(e.docs||[]).includes(id))){e.docs=e.docs.filter(x=>x!==id);await DB.put('events',e);}render();};
+window.abrir=async id=>{const f=await DB.get('files',id);window.open(URL.createObjectURL(new Blob([f.buf],{type:f.mime||'application/pdf'})),'_blank');};
+
+/* ================= LINHA DO TEMPO ================= */
+function itens(){return [...docsInc().map(d=>({k:'doc',d:d.data,h:'',o:d})),...S.events.map(e=>({k:'ev',d:e.data,h:e.hora||'',o:e}))]
+ .sort((a,b)=>((a.d||'9999')+a.h)<((b.d||'9999')+b.h)?-1:1);}
+const evTit=e=>e.titulo||e.tipo;
+function rTL(){const f=$('tlF').value;let y='';const L=labsInc();
+ $('tlBox').innerHTML=itens().filter(i=>!f||i.k===f).map(i=>{const yy=(i.d||'????').slice(0,4);const hd=yy!==y?`<h3>${yy==='????'?'Sem data':yy}</h3>`:'';y=yy;
+  if(i.k==='doc'){const d=i.o;const al=L.filter(l=>l.doc===d.id&&isAlt(l));
+   return hd+`<div class="tli"><div class="d">${fmtD(d.data)}</div><span class="tag">${esc(d.tipo)}</span><b>${esc(d.titulo)}</b>
+   ${d.diag.length?`<div class="mut">Achados: ${d.diag.map(esc).join(', ')}</div>`:''}
+   ${al.length?`<div>${al.map(l=>`<span class="tag alt">${esc(l.an)} ${fmtV(l.v)} ${flag(l)==='H'?'↑':'↓'}</span>`).join('')}</div>`:''}
+   <button class="btn s sm" onclick="abrir('${d.id}')">Abrir</button></div>`;}
+  const e=i.o;return hd+`<div class="tli ev"><div class="d">${fmtD(e.data)} ${esc(e.hora||'')}${e.local?' · '+esc(e.local):''}</div><span class="tag ev">${esc(e.tipo)}</span><b>${esc(evTit(e))}</b>
+   ${e.desc?`<div>${esc(e.desc)}</div>`:''}${e.presc?`<div class="mut"><b>Prescrições:</b> ${esc(e.presc)}</div>`:''}${e.desf?`<div class="mut"><b>Desfecho:</b> ${esc(e.desf)}</div>`:''}
+   ${(e.docs||[]).map(id=>docById(id)).filter(Boolean).map(d=>`<button class="btn s sm" onclick="abrir('${d.id}')">📎 ${esc(d.titulo)}</button>`).join('')}</div>`;}).join('')||'<p class="mut">Nada registrado.</p>';}
+$('tlF').onchange=rTL;
+
+/* ================= RESUMO ================= */
+function ultimos(){const last={},prev={};labsInc().sort((a,b)=>a.d<b.d?-1:1).forEach(l=>{if(last[l.an])prev[l.an]=last[l.an];last[l.an]=l;});return {last,prev};}
+function rRes(){const D=docsInc(),E=S.events;
+ if(!D.length&&!E.length){$('resBox').innerHTML='<p class="mut">Adicione documentos ou registros.</p>';return;}
  const ds=itens().map(i=>i.d).filter(Boolean).sort();
  const cont={};D.forEach(d=>cont[d.tipo]=(cont[d.tipo]||0)+1);
- const dg={};D.forEach(d=>d.diag.forEach(x=>{dg[x]=dg[x]||{n:0,first:d.data,last:d.data};dg[x].n++;if(d.data&&d.data<dg[x].first)dg[x].first=d.data;if(d.data>dg[x].last)dg[x].last=d.data;}));
- const cids=[...new Set(D.flatMap(d=>d.cids))];
- const evc={};E.forEach(e=>evc[e.tipo]=(evc[e.tipo]||0)+1);
- // último valor de cada exame
- const last={};S.labs.forEach(l=>{const d=labData(l);if(!last[l.an]||d>last[l.an].d)last[l.an]={...l,d};});
- const alt=Object.values(last).filter(isAlt);
+ const dg={};D.forEach(d=>d.diag.forEach(x=>{dg[x]=dg[x]||{n:0,first:d.data,last:d.data,docs:[]};dg[x].n++;dg[x].docs.push(d.titulo);if(d.data&&(!dg[x].first||d.data<dg[x].first))dg[x].first=d.data;if(d.data>dg[x].last)dg[x].last=d.data;}));
+ const cids=[...new Set(D.flatMap(d=>d.cids))];const evc={};E.forEach(e=>evc[e.tipo]=(evc[e.tipo]||0)+1);
+ const {last}=ultimos();const alt=Object.values(last).filter(isAlt);
+ const presc=E.filter(e=>e.presc).sort((a,b)=>a.data<b.data?1:-1).slice(0,3);
  $('resBox').innerHTML=`
- <p><b>Período:</b> ${fmtD(ds[0])} a ${fmtD(ds[ds.length-1])} · <b>${D.length}</b> documentos · <b>${E.length}</b> eventos</p>
+ <p>${S.cfg.nome?`<b>Paciente:</b> ${esc(S.cfg.nome)}<br>`:''}<b>Período:</b> ${fmtD(ds[0])} a ${fmtD(ds[ds.length-1])} · <b>${D.length}</b> documentos · <b>${E.length}</b> registros</p>
  <h3>Documentos por tipo</h3><p>${Object.entries(cont).map(([k,v])=>`<span class="tag">${esc(k)}: ${v}</span>`).join(' ')||'—'}</p>
- <h3>Condições / achados citados</h3>
- ${Object.keys(dg).length?`<table><tr><th>Achado</th><th>Citações</th><th>Primeira</th><th>Última</th></tr>${Object.entries(dg).sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.n}</td><td>${fmtD(v.first)}</td><td>${fmtD(v.last)}</td></tr>`).join('')}</table>`:'<p class="mut">Nenhum identificado.</p>'}
+ <h3>Condições e achados citados</h3>
+ ${Object.keys(dg).length?`<div class="tw"><table><tr><th>Achado</th><th>Citações</th><th>Primeira</th><th>Última</th><th>Em</th></tr>${Object.entries(dg).sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.n}</td><td>${fmtD(v.first)}</td><td>${fmtD(v.last)}</td><td>${esc([...new Set(v.docs)].slice(0,2).join('; '))}</td></tr>`).join('')}</table></div>`:'<p class="mut">Nenhum identificado.</p>'}
  ${cids.length?`<h3>CIDs encontrados</h3><p>${cids.map(c=>`<span class="tag">${c}</span>`).join(' ')}</p>`:''}
- <h3>Eventos registrados</h3><p>${Object.entries(evc).map(([k,v])=>`<span class="tag ev">${esc(k)}: ${v}</span>`).join(' ')||'—'}</p>
+ <h3>Procedimentos e consultas</h3><p>${Object.entries(evc).map(([k,v])=>`<span class="tag ev">${esc(k)}: ${v}</span>`).join(' ')||'—'}</p>
+ ${presc.length?`<h3>Prescrições mais recentes</h3>${presc.map(e=>`<p><b>${fmtD(e.data)}</b> — ${esc(evTit(e))}: ${esc(e.presc)}</p>`).join('')}`:''}
  <h3>Exames alterados no último resultado</h3>
- ${alt.length?`<table><tr><th>Exame</th><th>Valor</th><th>Ref.</th><th>Data</th></tr>${alt.map(l=>{const a=anOf(l.an);return `<tr><td>${esc(l.an)}</td><td class="${flag(l)}">${fmtV(l.v)} ${a.u} ${flag(l)==='H'?'↑':'↓'}</td><td>${a.r[0]}–${a.r[1]}</td><td>${fmtD(l.d)}</td></tr>`}).join('')}</table>`:'<p class="mut">Nenhum.</p>'}
- <h3>Últimos acontecimentos</h3><ul>${itens().filter(i=>i.d).slice(-5).reverse().map(i=>`<li>${fmtD(i.d)} — ${esc(i.k==='doc'?i.o.titulo:i.o.tipo+': '+i.o.titulo)}${i.k==='ev'&&i.o.desf?' → '+esc(i.o.desf):''}</li>`).join('')}</ul>`;}
+ ${alt.length?`<div class="tw"><table><tr><th>Exame</th><th>Valor</th><th>Ref.</th><th>Data</th></tr>${alt.map(l=>`<tr><td>${esc(l.an)}</td><td class="${flag(l)}">${fmtV(l.v)} ${flag(l)==='H'?'↑':'↓'}</td><td>${refTxt(anOf(l.an))}</td><td>${fmtD(l.d)}</td></tr>`).join('')}</table></div>`:'<p class="mut">Nenhum.</p>'}
+ <h3>Últimos acontecimentos</h3><ul>${itens().filter(i=>i.d).slice(-6).reverse().map(i=>`<li>${fmtD(i.d)} — ${esc(i.k==='doc'?i.o.titulo:i.o.tipo+': '+evTit(i.o))}${i.k==='ev'&&i.o.desf?' → '+esc(i.o.desf):''}</li>`).join('')}</ul>`;}
 
-/* ================= EXAMES ================= */
-function rEx(){const ans=[...new Set(S.labs.map(l=>l.an))].sort();const cur=$('exSel').value;
- $('exSel').innerHTML=ans.length?ans.map(a=>`<option ${a===cur?'selected':''}>${a}</option>`).join(''):'<option value="">Nenhum exame extraído</option>';
+/* ================= EVOLUTIVO ================= */
+let modo='tab';
+$('mTab').onclick=()=>{modo='tab';$('mTab').className='btn sm on';$('mGraf').className='btn sm s';rEvol();};
+$('mGraf').onclick=()=>{modo='graf';$('mGraf').className='btn sm on';$('mTab').className='btn sm s';rEvol();};
+$('exQ').oninput=rEvol;$('soAlt').onchange=rEvol;
+function anFiltro(q){q=norm(q.trim());if(!q)return null;return AN.filter(a=>norm(a.n).includes(q)||a.s.some(s=>norm(s).replace(/[^a-z0-9 ]/g,'').includes(q))).map(a=>a.n);}
+function rEvol(){const L=labsInc();const f=anFiltro($('exQ').value);
+ let ans=[...new Set(L.map(l=>l.an))].sort((a,b)=>ORD[a]-ORD[b]);
+ if(f)ans=ans.filter(a=>f.includes(a));
+ if($('soAlt').checked)ans=ans.filter(a=>L.some(l=>l.an===a&&isAlt(l)));
+ // busca direta: resumo rápido
+ if(f){$('exHit').innerHTML=f.length?f.map(n=>{const ps=L.filter(l=>l.an===n).sort((a,b)=>a.d<b.d?-1:1);const u=ps[ps.length-1];
+   return `<div class="al ${u&&isAlt(u)?'':'i'}"><b>${esc(n)}</b> — ${u?`último: <span class="${flag(u)}">${fmtV(u.v)} ${anOf(n).u}</span> em ${fmtD(u.d)} · ${ps.length} resultado(s)`:'sem resultados'} · ref. ${refTxt(anOf(n))}</div>`;}).join(''):'<p class="mut">Nenhum exame com esse nome.</p>';}
+ else $('exHit').innerHTML='';
  $('mAn').innerHTML=AN.map(a=>`<option>${a.n}</option>`).join('');
- drawEx();
- const all=[...S.labs].map(l=>({...l,d:labData(l)})).sort((a,b)=>a.an===b.an?(a.d<b.d?-1:1):(a.an<b.an?-1:1));
- $('labAll').innerHTML=all.length?`<table><tr><th>Exame</th><th>Valor</th><th>Data</th><th></th></tr>${all.map(l=>`<tr><td>${esc(l.an)}</td><td class="${flag(l)}">${fmtV(l.v)}</td><td>${fmtD(l.d)}</td><td><button class="btn del" onclick="delLab('${l.id}')">×</button></td></tr>`).join('')}</table>`:'';}
-window.delLab=async id=>{await DB.del('labs',id);render();};
-$('exSel').onchange=drawEx;
-$('bAddLab').onclick=async()=>{const v=parseFloat($('mVal').value);if(isNaN(v)||!$('mDt').value)return alert('Informe valor e data');
- await DB.put('labs',{id:uid(),doc:null,an:$('mAn').value,v,data:$('mDt').value});$('mVal').value='';render();};
-function drawEx(){const an=$('exSel').value;const a=anOf(an);if(!an||!a){$('exChart').innerHTML='';$('exTab').innerHTML='';return;}
- const pts=S.labs.filter(l=>l.an===an).map(l=>({...l,d:labData(l)})).filter(p=>p.d).sort((x,y)=>x.d<y.d?-1:1);
- if(!pts.length){$('exChart').innerHTML='<p class="mut">Sem valores com data.</p>';$('exTab').innerHTML='';return;}
- const W=600,H=240,P=40;const ts=pts.map(p=>+new Date(p.d));const t0=Math.min(...ts),t1=Math.max(...ts)||t0+1;
+ if(!ans.length){$('evBox').innerHTML='<p class="mut">Nenhum exame para mostrar.</p>';}
+ else if(modo==='tab'){const dts=[...new Set(L.filter(l=>ans.includes(l.an)).map(l=>l.d))].sort();
+  $('evBox').innerHTML=`<div class="tw"><table><tr><th>Exame</th>${dts.map(d=>`<th>${fmtD(d)}</th>`).join('')}<th>Referência</th></tr>
+  ${ans.map(a=>`<tr><td>${esc(a)}</td>${dts.map(d=>{const l=L.find(x=>x.an===a&&x.d===d);return `<td class="${l?flag(l):''}">${l?fmtV(l.v)+(flag(l)==='H'?' ↑':flag(l)==='L'?' ↓':''):'—'}</td>`}).join('')}<td class="mut">${refTxt(anOf(a))}</td></tr>`).join('')}</table></div>`;}
+ else $('evBox').innerHTML=ans.map(a=>`<div class="mini"><b>${esc(a)}</b> <span class="mut">(ref. ${refTxt(anOf(a))})</span>${grafico(a,L)}</div>`).join('');
+ const all=[...L].sort((a,b)=>a.an===b.an?(a.d<b.d?-1:1):ORD[a.an]-ORD[b.an]);
+ $('labAll').innerHTML=all.length?`<div class="tw"><table><tr><th>Exame</th><th>Valor</th><th>Data</th><th></th></tr>${all.map(l=>`<tr><td>${esc(l.an)}</td><td class="${flag(l)}">${fmtV(l.v)}</td><td>${fmtD(l.d)}</td><td><button class="btn del sm" onclick="delLab('${l.id}')">×</button></td></tr>`).join('')}</table></div>`:'';}
+function grafico(an,L){const a=anOf(an);const pts=L.filter(l=>l.an===an).sort((x,y)=>x.d<y.d?-1:1);
+ const W=480,H=200,P=42;const ts=pts.map(p=>+new Date(p.d));const t0=Math.min(...ts),t1=Math.max(...ts);
  const vs=pts.map(p=>p.v).concat(a.r);let v0=Math.min(...vs),v1=Math.max(...vs);const pad=(v1-v0)*.1||1;v0-=pad;v1+=pad;
  const X=t=>P+(t1===t0?(W-2*P)/2:(t-t0)/(t1-t0)*(W-2*P)),Y=v=>H-P-(v-v0)/(v1-v0)*(H-2*P);
  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%"><rect x="${P}" y="${Y(a.r[1])}" width="${W-2*P}" height="${Math.max(0,Y(a.r[0])-Y(a.r[1]))}" fill="#2e8b57" opacity=".1"/>`;
  for(let i=0;i<=4;i++){const v=v0+(v1-v0)*i/4;s+=`<line x1="${P}" x2="${W-P}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eee"/><text x="2" y="${Y(v)+3}">${fmtV(v)}</text>`;}
  s+=`<polyline fill="none" stroke="#1f7a8c" stroke-width="2" points="${pts.map(p=>X(+new Date(p.d))+','+Y(p.v)).join(' ')}"/>`;
- pts.forEach(p=>{const x=X(+new Date(p.d)),y=Y(p.v);s+=`<circle cx="${x}" cy="${y}" r="4" fill="${isAlt(p)?'#c0392b':'#1f7a8c'}"/><text x="${x-12}" y="${H-P+14}">${p.d.slice(2,7).split('-').reverse().join('/')}</text>`;});
- $('exChart').innerHTML=s+`</svg><p class="mut">Faixa verde: referência geral ${a.r[0]}–${a.r[1]} ${a.u}</p>`;
- $('exTab').innerHTML=`<table><tr><th>Data</th><th>Valor</th><th>Variação</th></tr>${pts.map((p,i)=>`<tr><td>${fmtD(p.d)}</td><td class="${flag(p)}">${fmtV(p.v)} ${a.u}</td><td>${i?((p.v-pts[i-1].v)>=0?'+':'')+fmtV(p.v-pts[i-1].v):'—'}</td></tr>`).join('')}</table>`;}
+ pts.forEach(p=>{const x=X(+new Date(p.d)),y=Y(p.v);s+=`<circle cx="${x}" cy="${y}" r="4" fill="${isAlt(p)?'#c0392b':'#1f7a8c'}"><title>${fmtD(p.d)}: ${fmtV(p.v)}</title></circle><text x="${x-14}" y="${H-P+14}">${p.d.slice(2,7).split('-').reverse().join('/')}</text>`;});
+ return s+'</svg>';}
+window.delLab=async id=>{await DB.del('labs',id);render();};
+$('bAddLab').onclick=async()=>{const v=parseFloat($('mVal').value);if(isNaN(v)||!$('mDt').value)return alert('Informe valor e data');
+ await DB.put('labs',{id:uid(),doc:null,an:$('mAn').value,v,data:$('mDt').value});$('mVal').value='';render();};
 
-/* ================= BUSCA ================= */
+/* ================= ALERTAS ================= */
+function calcAlertas(){const jan=+$('alJan').value;const lim=diasAtras(jan);const A=[];
+ const {last,prev}=ultimos();
+ // documentos pendentes de conferência
+ const pend=S.docs.filter(d=>d.outra||d.naoSaude||(!d.data&&d.incluir!==false));
+ pend.forEach(d=>A.push({g:'Documentos para conferir',n:'w',t:`${d.titulo} (${d.arq})`,m:d.outra?`Pode ser de outra pessoa: ${d.pac}`:d.naoSaude?'Não parece documento de saúde':'Sem data'}));
+ // exames alterados
+ Object.values(last).forEach(l=>{const a=anOf(l.an);const p=prev[l.an];
+  if(isAlt(l)){let tend='';if(p){const meio=(a.r[0]+a.r[1])/2;const dAgora=Math.abs(l.v-meio),dAntes=Math.abs(p.v-meio);tend=dAgora>dAntes*1.05?' · piorando':dAgora<dAntes*0.95?' · melhorando':' · estável';}
+   const velho=l.d<lim;
+   A.push({g:velho?'Exames alterados sem repetição recente':'Exames alterados recentes',n:velho?'w':'',t:`${l.an}: ${fmtV(l.v)} ${a.u} ${flag(l)==='H'?'↑':'↓'}${tend}`,m:`Em ${fmtD(l.d)}${p?` (anterior: ${fmtV(p.v)} em ${fmtD(p.d)})`:''} · ref. ${refTxt(a)}${velho?' · repetir exame':''}`});}
+  else if(p&&isAlt(p)&&l.d>=lim)A.push({g:'Exames que normalizaram',n:'i',t:`${l.an}: ${fmtV(l.v)} ${a.u}`,m:`Normalizou em ${fmtD(l.d)} (antes ${fmtV(p.v)})`});});
+ // achados recentes
+ docsInc().filter(d=>d.data>=lim&&d.diag.length).forEach(d=>A.push({g:'Achados em documentos recentes',n:'',t:d.diag.join(', '),m:`${d.titulo} · ${fmtD(d.data)}`}));
+ // registros sem desfecho
+ S.events.filter(e=>!e.desf&&['Procedimento','Cirurgia','Internação','Emergência','Sintoma','Queda','Consulta','Exame'].includes(e.tipo)).forEach(e=>A.push({g:'Registros sem desfecho',n:'w',t:`${e.tipo}: ${evTit(e)}`,m:`${fmtD(e.data)} ${e.hora||''}${e.local?' · '+e.local:''}`}));
+ // prescrições recentes
+ S.events.filter(e=>e.presc&&e.data>=lim).forEach(e=>A.push({g:'Prescrições e condutas recentes (revisar adesão e efeito)',n:'i',t:e.presc,m:`${fmtD(e.data)} · ${evTit(e)}`}));
+ return A;}
+function rAl(){const A=calcAlertas();const n=A.filter(a=>a.n!=='i').length;$('nAl').innerHTML=n?`<span class="badge">${n}</span>`:'';
+ if(!A.length){$('alBox').innerHTML='<p class="mut">Nenhum alerta no período.</p>';return;}
+ const g={};A.forEach(a=>(g[a.g]=g[a.g]||[]).push(a));
+ $('alBox').innerHTML=Object.entries(g).map(([k,v])=>`<h3>${esc(k)} (${v.length})</h3>${v.map(a=>`<div class="al ${a.n}"><b>${esc(a.t)}</b><div class="mut">${esc(a.m)}</div></div>`).join('')}`).join('')
+  +'<p class="warn">Alertas gerados por regras automáticas, para apoiar a conversa com o profissional de saúde.</p>';}
+$('alJan').onchange=rAl;
+
+/* ================= PROCEDIMENTOS ================= */
+let anexPend=[];
+function abrirForm(auto,e){$('pForm').style.display='block';anexPend=[];$('pFiles').value='';
+ $('pFt').textContent=e?'Editar registro':auto?'Novo registro (data e hora atuais)':'Ajuste de eventos — informe data e hora';
+ $('pId').value=e?e.id:'';$('pDt').value=e?e.data:auto?hoje():'';$('pHr').value=e?e.hora||'':auto?agoraH():'';
+ $('pTp').value=e?e.tipo:'Consulta';$('pLo').value=e?e.local||'':'';$('pTi').value=e?e.titulo||'':'';
+ $('pDe').value=e?e.desc||'':'';$('pPr').value=e?e.presc||'':'';$('pDf').value=e?e.desf||'':'';
+ $('pAnex').innerHTML=e&&(e.docs||[]).length?'Anexos atuais: '+e.docs.map(id=>docById(id)).filter(Boolean).map(d=>esc(d.titulo)).join('; '):'';
+ $('pForm').scrollIntoView({behavior:'smooth'});(auto?$('pTi'):$('pDt')).focus();}
+$('bNovo').onclick=()=>abrirForm(true);$('bAjuste').onclick=()=>abrirForm(false);
+$('bPCancel').onclick=()=>{$('pForm').style.display='none';};
+$('bPSave').onclick=async()=>{if(!$('pDt').value)return alert('Informe a data');if(!$('pTi').value.trim()&&!$('pDe').value.trim())return alert('Descreva o evento');
+ const id=$('pId').value||uid();const old=S.events.find(x=>x.id===id);
+ const e={id,data:$('pDt').value,hora:$('pHr').value,tipo:$('pTp').value,local:$('pLo').value.trim(),titulo:$('pTi').value.trim(),desc:$('pDe').value.trim(),presc:$('pPr').value.trim(),desf:$('pDf').value.trim(),docs:old?old.docs||[]:[]};
+ const fs=[...$('pFiles').files];
+ if(fs.length){const {ids,avisos}=await processar(fs,{data:e.data,proc:id});e.docs=e.docs.concat(ids);if(avisos.length)alert(avisos.join('\n').replace(/<[^>]+>/g,''));}
+ await DB.put('events',e);$('pForm').style.display='none';render();};
+function rProc(){$('pList').innerHTML=[...S.events].sort((a,b)=>((b.data||'')+(b.hora||''))<((a.data||'')+(a.hora||''))?-1:1).map(e=>`<div class="doc">
+ <b>${fmtD(e.data)} ${esc(e.hora||'')}</b> <span class="tag ev">${esc(e.tipo)}</span>${e.local?`<span class="mut"> · ${esc(e.local)}</span>`:''}<div><b>${esc(evTit(e))}</b></div>
+ ${e.desc?`<div>${esc(e.desc)}</div>`:''}${e.presc?`<div class="mut"><b>Prescrições:</b> ${esc(e.presc)}</div>`:''}${e.desf?`<div class="mut"><b>Desfecho:</b> ${esc(e.desf)}</div>`:''}
+ ${(e.docs||[]).map(id=>docById(id)).filter(Boolean).map(d=>`<button class="btn s sm" onclick="abrir('${d.id}')">📎 ${esc(d.titulo)}</button>`).join('')}
+ <div><button class="btn s sm" onclick="edEv('${e.id}')">Editar</button><button class="btn del sm" onclick="delEv('${e.id}')">Excluir</button></div></div>`).join('')||'<p class="mut">Nenhum registro.</p>';}
+window.edEv=id=>abrirForm(false,S.events.find(x=>x.id===id));
+window.delEv=async id=>{if(confirm('Excluir registro? Os documentos anexados continuam guardados.')){await DB.del('events',id);render();}};
+
+/* ================= BUSCA GERAL ================= */
 $('q').oninput=()=>{const q=norm($('q').value.trim());if(q.length<2){$('qRes').innerHTML='';$('sug').textContent='';return;}
- const sug=AN.filter(a=>norm(a.n).includes(q)).map(a=>a.n);
+ const sug=anFiltro($('q').value)||[];
  $('sug').innerHTML=sug.length?'Exames: '+sug.map(s=>`<a href="#" onclick="verEx('${s}');return false">${s}</a>`).join(' · '):'';
  const out=[];
  for(const d of S.docs){const n=norm(d.txt);let idx=n.indexOf(q);const hits=[];
   while(idx>-1&&hits.length<3){hits.push(d.txt.slice(Math.max(0,idx-60),idx+q.length+60));idx=n.indexOf(q,idx+q.length);}
-  if(hits.length||norm(d.titulo).includes(q))out.push({d:d.data,h:`<div class="doc"><span class="tag">${esc(d.tipo)}</span> <b>${fmtD(d.data)}</b> — ${esc(d.titulo)}
-   ${hits.map(h=>`<div class="mut">…${hl(h,q)}…</div>`).join('')}<button class="btn sec2" onclick="abrir('${d.id}')">Abrir PDF</button></div>`});}
- for(const e of S.events){const t=[e.titulo,e.desc,e.desf,e.tipo].join(' ');if(norm(t).includes(q))out.push({d:e.data,h:`<div class="doc"><span class="tag ev">${esc(e.tipo)}</span> <b>${fmtD(e.data)}</b> — ${hl(e.titulo,q)}<div class="mut">${hl(e.desc||'',q)} ${e.desf?'· Desfecho: '+hl(e.desf,q):''}</div></div>`});}
- out.sort((a,b)=>(a.d||'')<(b.d||'')?-1:1);
- $('qRes').innerHTML=`<p class="mut">${out.length} resultado(s)</p>`+out.map(o=>o.h).join('');};
-function hl(s,q){s=String(s);const n=norm(s);const i=n.indexOf(q);if(i<0)return esc(s);return esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length));}
-window.verEx=n=>{go('exames');$('exSel').value=n;drawEx();};
+  if(hits.length||norm(d.titulo).includes(q))out.push({d:d.data,h:`<div class="doc"><span class="tag">${esc(d.tipo)}</span>${d.incluir===false?'<span class="tag x">não incluído</span>':''} <b>${fmtD(d.data)}</b> — ${esc(d.titulo)}
+   ${hits.map(h=>`<div class="mut">…${hl(h,q)}…</div>`).join('')}<button class="btn s sm" onclick="abrir('${d.id}')">Abrir</button></div>`});}
+ for(const e of S.events){const t=[e.titulo,e.desc,e.desf,e.tipo,e.local,e.presc].join(' ');if(norm(t).includes(q))out.push({d:e.data,h:`<div class="doc"><span class="tag ev">${esc(e.tipo)}</span> <b>${fmtD(e.data)}</b> — ${hl(evTit(e),q)}<div class="mut">${hl(e.desc||'',q)} ${e.presc?'· Prescrições: '+hl(e.presc,q):''} ${e.desf?'· Desfecho: '+hl(e.desf,q):''}</div></div>`});}
+ out.sort((a,b)=>(a.d||'')<(b.d||'')?-1:1);$('qRes').innerHTML=`<p class="mut">${out.length} resultado(s)</p>`+out.map(o=>o.h).join('');};
+function hl(s,q){s=String(s);const i=norm(s).indexOf(q);if(i<0)return esc(s);return esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length));}
+window.verEx=n=>{go('evol');$('exQ').value=n;rEvol();};
 
-/* ================= EVENTOS ================= */
-$('bEv').onclick=async()=>{if(!$('eDt').value||!$('eTi').value.trim())return alert('Informe pelo menos data e título');
- await DB.put('events',{id:$('eId').value||uid(),data:$('eDt').value,hora:$('eHr').value,tipo:$('eTp').value,titulo:$('eTi').value.trim(),desc:$('eDe').value.trim(),desf:$('eDf').value.trim()});
- limpaEv();render();};
-function limpaEv(){['eId','eDt','eHr','eTi','eDe','eDf'].forEach(i=>$(i).value='');}
-$('bEvC').onclick=limpaEv;
-function rEv(){$('evList').innerHTML=[...S.events].sort((a,b)=>(b.data+b.hora)<(a.data+a.hora)?-1:1).map(e=>`<div class="doc"><b>${fmtD(e.data)} ${esc(e.hora||'')}</b> <span class="tag ev">${esc(e.tipo)}</span> ${esc(e.titulo)}
- ${e.desc?`<div>${esc(e.desc)}</div>`:''}${e.desf?`<div class="mut">Desfecho: ${esc(e.desf)}</div>`:''}
- <button class="btn sec2" onclick="edEv('${e.id}')">Editar</button><button class="btn del" onclick="delEv('${e.id}')">Excluir</button></div>`).join('')||'<p class="mut">Nenhum evento.</p>';}
-window.edEv=id=>{const e=S.events.find(x=>x.id===id);$('eId').value=e.id;$('eDt').value=e.data;$('eHr').value=e.hora;$('eTp').value=e.tipo;$('eTi').value=e.titulo;$('eDe').value=e.desc;$('eDf').value=e.desf;window.scrollTo(0,0);};
-window.delEv=async id=>{if(confirm('Excluir evento?')){await DB.del('events',id);render();}};
-
-/* ================= PDF ÚNICO ================= */
-$('bMerge').onclick=async()=>{if(!S.docs.length)return alert('Nenhum documento.');
- const {PDFDocument,StandardFonts,rgb}=PDFLib;const out=await PDFDocument.create();const font=await out.embedFont(StandardFonts.Helvetica),fb=await out.embedFont(StandardFonts.HelveticaBold);
- const clean=s=>String(s).replace(/[^\x20-\x7E -ÿ]/g,'');
- const ds=[...S.docs].sort((a,b)=>(a.data||'9')<(b.data||'9')?-1:1);
- // capa com índice + eventos
- let pg=out.addPage([595,842]),y=800;const line=(t,f=font,sz=10)=>{if(y<50){pg=out.addPage([595,842]);y=800;}pg.drawText(clean(t).slice(0,105),{x:40,y,size:sz,font:f,color:rgb(.1,.15,.2)});y-=sz+5;};
- line('Prontuario Eletronico Pessoal - Historico cronologico',fb,15);line('Gerado em '+new Date().toLocaleString('pt-BR'));y-=10;
- line('Indice de documentos',fb,12);ds.forEach((d,i)=>line(`${i+1}. ${fmtD(d.data)} - ${d.tipo} - ${d.titulo}`));
- if(S.events.length){y-=10;line('Eventos registrados',fb,12);
-  itens().filter(i=>i.k==='ev').forEach(i=>{const e=i.o;line(`${fmtD(e.data)} ${e.hora||''} [${e.tipo}] ${e.titulo}`,fb,10);if(e.desc)line('   '+e.desc);if(e.desf)line('   Desfecho: '+e.desf);});}
- for(const d of ds){const f=await DB.get('files',d.id);try{const src=await PDFDocument.load(f.buf,{ignoreEncryption:true});
-  const ps=await out.copyPages(src,src.getPageIndices());ps.forEach(p=>out.addPage(p));}catch(e){line('Nao foi possivel anexar: '+d.nome);}}
- const b=await out.save();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b],{type:'application/pdf'}));
- a.download='prontuario_cronologico_'+new Date().toISOString().slice(0,10)+'.pdf';a.click();};
+/* ================= PDFs ================= */
+const clean=s=>String(s??'').replace(/[–—]/g,'-').replace(/[↑]/g,'(alto)').replace(/[↓]/g,'(baixo)').replace(/[µ]/g,'u').replace(/[³]/g,'3').replace(/[^\x20-\x7E -ÿ]/g,'');
+async function novoPDF(){const {PDFDocument,StandardFonts,rgb}=PDFLib;const out=await PDFDocument.create();
+ const font=await out.embedFont(StandardFonts.Helvetica),fb=await out.embedFont(StandardFonts.HelveticaBold);
+ let pg=out.addPage([595,842]),y=800;
+ const line=(t,f=font,sz=10)=>{const words=clean(t).split(' ');let cur='';const flush=()=>{if(y<50){pg=out.addPage([595,842]);y=800;}pg.drawText(cur,{x:40,y,size:sz,font:f,color:rgb(.1,.15,.2)});y-=sz+5;cur='';};
+  for(const w of words){if(f.widthOfTextAtSize(cur+' '+w,sz)>515&&cur)flush();cur=cur?cur+' '+w:w;}flush();};
+ return {out,line,gap:n=>{y-=n},fb};}
+const baixar=(bytes,nome)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));a.download=nome;a.click();};
+$('bMerge').onclick=async()=>{const ds=docsInc().sort((a,b)=>(a.data||'9')<(b.data||'9')?-1:1);if(!ds.length)return alert('Nenhum documento incluído.');
+ const {out,line,gap,fb}=await novoPDF();const {PDFDocument}=PDFLib;
+ line('Prontuario Eletronico Pessoal - Historico cronologico',fb,15);if(S.cfg.nome)line('Paciente: '+S.cfg.nome+(S.cfg.nasc?' - nasc. '+fmtD(S.cfg.nasc):''));line('Gerado em '+new Date().toLocaleString('pt-BR'));gap(10);
+ line('Indice de documentos',fb,12);ds.forEach((d,i)=>line(`${i+1}. ${fmtD(d.data)} - ${d.titulo}`));
+ if(S.events.length){gap(10);line('Procedimentos e consultas',fb,12);
+  itens().filter(i=>i.k==='ev').forEach(i=>{const e=i.o;line(`${fmtD(e.data)} ${e.hora||''} [${e.tipo}] ${evTit(e)}${e.local?' - '+e.local:''}`,fb,10);if(e.desc)line('   '+e.desc);if(e.presc)line('   Prescricoes: '+e.presc);if(e.desf)line('   Desfecho: '+e.desf);});}
+ for(const d of ds){const f=await DB.get('files',d.id);try{
+  if((f.mime||'').startsWith('image')){const img=await out.embedJpg(f.buf);const k=Math.min(555/img.width,802/img.height);const p=out.addPage([595,842]);
+   p.drawImage(img,{x:(595-img.width*k)/2,y:(842-img.height*k)/2,width:img.width*k,height:img.height*k});}
+  else{const src=await PDFDocument.load(f.buf,{ignoreEncryption:true});(await out.copyPages(src,src.getPageIndices())).forEach(p=>out.addPage(p));}
+ }catch(e){line('Nao foi possivel anexar: '+d.titulo);}}
+ baixar(await out.save(),'prontuario_cronologico_'+hoje()+'.pdf');};
+$('bAlPdf').onclick=async()=>{const A=calcAlertas();const {out,line,gap,fb}=await novoPDF();
+ line('Pontos para a proxima consulta',fb,15);if(S.cfg.nome)line('Paciente: '+S.cfg.nome);line('Gerado em '+new Date().toLocaleString('pt-BR'));gap(8);
+ const g={};A.forEach(a=>(g[a.g]=g[a.g]||[]).push(a));
+ Object.entries(g).forEach(([k,v])=>{gap(6);line(k,fb,12);v.forEach(a=>{line('- '+a.t,fb,10);line('   '+a.m);});});
+ if(!A.length)line('Nenhum alerta no periodo.');gap(10);line('Gerado por regras automaticas; nao substitui avaliacao profissional.',undefined,8);
+ baixar(await out.save(),'proxima_consulta_'+hoje()+'.pdf');};
 
 /* ================= BACKUP ================= */
 const b64=buf=>{let s='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s);};
 const unb64=s=>{const b=atob(s);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer;};
 const dl=(txt,nome,tp)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:tp}));a.download=nome;a.click();};
-$('bExp').onclick=async()=>{const files=(await DB.all('files')).map(f=>({id:f.id,b:b64(f.buf)}));
- dl(JSON.stringify({app:'prontuarioeletronico',v:1,docs:S.docs,events:S.events,labs:S.labs,files}),'backup_prontuario_'+new Date().toISOString().slice(0,10)+'.json','application/json');};
-$('bCsv').onclick=()=>{const r=[['exame','valor','unidade','data','alterado']].concat(S.labs.map(l=>{const a=anOf(l.an);return [l.an,String(l.v).replace('.',','),a?a.u:'',labData(l),flag(l)];}));
+$('bExp').onclick=async()=>{const files=(await DB.all('files')).map(f=>({id:f.id,mime:f.mime,b:b64(f.buf)}));
+ dl(JSON.stringify({app:'prontuarioeletronico',v:2,cfg:S.cfg,docs:S.docs,events:S.events,labs:S.labs,files}),'backup_prontuario_'+hoje()+'.json','application/json');};
+$('bCsv').onclick=()=>{const r=[['exame','valor','unidade','data','referencia','alterado']].concat(labsInc().map(l=>{const a=anOf(l.an);return [l.an,String(l.v).replace('.',','),a?a.u:'',l.d,a?refTxt(a):'',flag(l)];}));
  dl('﻿'+r.map(x=>x.join(';')).join('\n'),'exames.csv','text/csv');};
 $('fImp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(j.app!=='prontuarioeletronico')throw new Error('arquivo inválido');
  if(!confirm('Restaurar substitui os dados atuais. Continuar?'))return;
- for(const s of['docs','files','events','labs'])await DB.clear(s);
+ for(const s of STORES)await DB.clear(s);if(j.cfg)await DB.put('cfg',j.cfg);
  for(const d of j.docs)await DB.put('docs',d);for(const x of j.events)await DB.put('events',x);for(const l of j.labs)await DB.put('labs',l);
- for(const x of j.files)await DB.put('files',{id:x.id,buf:unb64(x.b)});alert('Restaurado.');render();}catch(err){alert('Erro: '+err.message);}e.target.value='';};
-$('bWipe').onclick=async()=>{if(!confirm('Apagar TODOS os dados deste aparelho? Faça backup antes.'))return;for(const s of['docs','files','events','labs'])await DB.clear(s);render();};
+ for(const x of j.files)await DB.put('files',{id:x.id,mime:x.mime||'application/pdf',buf:unb64(x.b)});alert('Restaurado.');render();}catch(err){alert('Erro: '+err.message);}e.target.value='';};
+$('bWipe').onclick=async()=>{if(!confirm('Apagar TODOS os dados deste aparelho? Faça backup antes.'))return;for(const s of STORES)await DB.clear(s);render();};
 
-/* ================= NAV / INÍCIO ================= */
-function go(s){document.querySelectorAll('.sec').forEach(x=>x.classList.toggle('on',x.id===s));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));}
-$('nav').onclick=e=>{if(e.target.dataset.s)go(e.target.dataset.s);};
+/* ================= NAV ================= */
+function go(s){document.querySelectorAll('.sec').forEach(x=>x.classList.toggle('on',x.id===s));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));window.scrollTo(0,0);}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.s)go(b.dataset.s);};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
 DB.open().then(render);
